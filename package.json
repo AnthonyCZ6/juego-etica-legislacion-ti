@@ -1,0 +1,12 @@
+{
+  "name": "juego-etica-legislacion-ti",
+  "version": "0.1.0",
+  "description": "Oficial de Cumplimiento: juego educativo sobre ética y legislación de las TI (E-ELTI-3, UTEZ).",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
