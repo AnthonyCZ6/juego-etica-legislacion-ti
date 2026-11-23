@@ -92,13 +92,15 @@ Abre `index.html` con doble clic en cualquier navegador moderno (Chrome, Edge, F
 
 ### Probar
 
-Con [Node.js](https://nodejs.org) 18 o superior:
+Con [Node.js](https://nodejs.org) 22 o superior:
 
 ```bash
 npm test
 ```
 
 Las pruebas revisan el motor del juego y el contenido: que cada caso esté completo, que todos los fundamentos citados existan, que cada unidad tenga suficientes casos y que el juego esté balanceado (jugar con ética llega al mejor final; jugar de forma riesgosa provoca una crisis).
+
+GitHub Actions corre estas mismas pruebas en cada pull request y en cada cambio a `main` (`.github/workflows/pruebas.yml`). Si fallan, el PR lo muestra antes de unirlo.
 
 ### Agregar o corregir contenido
 
@@ -122,6 +124,7 @@ Después de cualquier cambio, corre `npm test`.
 │   ├── ui/                       Componentes y pantallas de la interfaz
 │   └── app.js                    Controlador: conecta la interfaz con el motor
 ├── tests/                        Pruebas del motor y del contenido (node --test)
+├── .github/workflows/            Pruebas automáticas en GitHub Actions
 └── docs/
     ├── diseno-del-juego.md       Documento de diseño y mapeo con la rúbrica
     └── rubrica-proyecto-final.pdf
