@@ -1,0 +1,151 @@
+/*
+ * Investigaciones ocultas, con la misma dirección visual de "expediente legal":
+ * - Hallazgos y libreta: hojas de libreta rayada, con una etiqueta mecanografiada.
+ * - Confrontación: un careo transcrito (quién dice qué), la excusa actual como cita grande y
+ *   las pruebas como fichas que se presentan. Lo privado lleva borde punteado y candado.
+ */
+
+/* ── Ventana "Examinar" ─────────────────────────────────────────────────── */
+.dialogo--examinar { width: min(40rem, calc(100vw - 2rem)); }
+.examen { display: grid; gap: 0.9rem; margin-top: 0.6rem; }
+.examen__saludo {
+  margin: 0; padding: 0.8rem 1rem; border-left: 3px solid var(--marino);
+  background: var(--papel); border-radius: 0 var(--radio-s) var(--radio-s) 0;
+  font-family: var(--fuente-titulos); font-size: 1.05rem;
+}
+.examen__descripcion {
+  margin: 0; padding: 0.8rem 1rem; border: 1.5px dashed var(--acento); border-radius: var(--radio-m);
+  background: color-mix(in srgb, var(--acento) 7%, var(--papel-hoja));
+}
+.examen__pregunta { margin: 0.2rem 0 0; font-weight: 600; }
+.dialogo--examinar .acciones { margin-top: 1.2rem; }
+
+/* Hoja de libreta: el margen rojo a la izquierda. */
+.hallazgo {
+  position: relative; padding: 0.85rem 1rem 0.9rem 1.4rem; border-radius: var(--radio-s);
+  background:
+    linear-gradient(90deg, transparent 0.9rem, color-mix(in srgb, var(--acento) 45%, transparent) 0.9rem, color-mix(in srgb, var(--acento) 45%, transparent) calc(0.9rem + 1px), transparent calc(0.9rem + 1px)),
+    var(--papel-hoja);
+  border: 1px solid var(--linea); box-shadow: var(--sombra-hoja);
+  animation: anotar var(--duracion-normal) var(--curva);
+}
+.hallazgo--privado { border-style: dashed; border-color: var(--acento); }
+.hallazgo__etiqueta {
+  margin: 0 0 0.25rem; font-family: var(--fuente-mono); font-size: 0.75rem; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--tinta-suave);
+}
+.hallazgo__titulo { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.hallazgo__texto { margin: 0; line-height: 1.55; }
+
+@keyframes anotar {
+  from { opacity: 0; transform: translateY(6px) rotate(-0.4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Libreta ────────────────────────────────────────────────────────────── */
+.libreta { display: grid; gap: 1.1rem; margin-top: 1rem; }
+.libreta__investigacion {
+  padding: 1rem 1.1rem; border: 1px solid var(--linea); border-radius: var(--radio-m);
+  background: var(--papel-hoja); box-shadow: var(--sombra-hoja);
+}
+.libreta__cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; }
+.libreta__cabecera h3 { margin: 0; font-size: 1.15rem; }
+.libreta__cabecera .sello, .libreta__cabecera .nota { margin: 0; }
+.libreta__estado {
+  margin: 0; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  color: var(--marino); background: color-mix(in srgb, var(--marino) 12%, transparent);
+}
+.dialogo .libreta__pistas { list-style: none; padding: 0; margin: 0.8rem 0 0.4rem; display: grid; gap: 0.55rem; }
+.libreta__pista { padding-left: 0.8rem; border-left: 2px solid var(--linea); font-size: 0.95rem; line-height: 1.5; }
+.libreta__pista--privada { border-left-style: dashed; border-left-color: var(--acento); }
+
+/* ── Confrontación: careo transcrito ────────────────────────────────────── */
+.careo { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.55rem; }
+.careo__linea { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.8rem; align-items: baseline; }
+.careo__linea p { margin: 0; line-height: 1.5; }
+.careo__quien {
+  font-family: var(--fuente-mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--tinta-suave); text-align: right;
+}
+.careo__linea--narracion { grid-template-columns: 1fr; padding-left: 6.3rem; font-style: italic; color: var(--tinta-suave); }
+.careo__linea--dice p { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--riesgosa) 60%, transparent); }
+.careo__linea--prueba p { font-weight: 600; color: var(--marino); }
+.careo__linea--concede p { font-family: var(--fuente-titulos); }
+
+.careo__actual {
+  position: relative; margin: 1.4rem 0 0; padding: 1.1rem 1.3rem 1.1rem 1.4rem;
+  border-radius: var(--radio-m); background: var(--papel-hoja); border: 1px solid var(--linea);
+  box-shadow: var(--sombra-elevada); animation: anotar var(--duracion-normal) var(--curva);
+}
+.careo__actual::before {
+  content: ""; position: absolute; inset: 0.7rem auto 0.7rem 0; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--acento);
+}
+.careo__actual .careo__quien { display: block; text-align: left; margin-bottom: 0.3rem; }
+.careo__actual p { margin: 0; font-family: var(--fuente-titulos); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.4; }
+
+.careo__rechazo {
+  margin: 1rem 0 0; padding: 0.6rem 0.9rem; border-radius: var(--radio-s);
+  background: var(--riesgosa-fondo); color: var(--riesgosa); font-weight: 600;
+  animation: sacudir 380ms var(--curva);
+}
+.careo__margen { margin-top: 0.8rem; }
+
+@keyframes sacudir {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+}
+
+/* Fichas de evidencia. */
+.evidencias {
+  list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.evidencia {
+  width: 100%; height: 100%; display: grid; gap: 0.3rem; align-content: start; text-align: left;
+  font: inherit; color: inherit; cursor: pointer; padding: 0.8rem 0.95rem 0.9rem;
+  border-radius: var(--radio-s); background: var(--papel); border: 1.5px solid var(--linea);
+  border-top: 4px solid var(--marino);
+  transition: transform var(--duracion-rapida) var(--curva), border-color var(--duracion-rapida), box-shadow var(--duracion-rapida);
+}
+.evidencia:hover { transform: translateY(-2px) rotate(-0.3deg); border-color: var(--marino); box-shadow: var(--sombra-hoja); }
+.evidencia:active { transform: translateY(0); }
+.evidencia--privada { border-style: dashed; border-top-style: solid; border-top-color: var(--acento); }
+.evidencia__titulo { font-weight: 700; }
+.evidencia__texto {
+  font-size: 0.88rem; line-height: 1.45; color: var(--tinta-suave);
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.evidencia:hover .evidencia__texto, .evidencia:focus-visible .evidencia__texto { -webkit-line-clamp: unset; line-clamp: unset; }
+
+/* ── Retroalimentación y final ──────────────────────────────────────────── */
+.falta { padding: 0.8rem 1rem; border-radius: var(--radio-m); background: var(--papel); border: 1px solid var(--linea); }
+.falta p { margin: 0.2rem 0 0; }
+.falta__tipo { font-size: 1.05rem; }
+.falta__etiqueta { font-family: var(--fuente-mono); font-size: 0.78rem; text-transform: uppercase; color: var(--tinta-suave); }
+.falta__descripcion { color: var(--tinta-suave); font-size: 0.92rem; }
+.falta--delito { border-left: 4px solid var(--riesgosa); }
+.falta--infraccion { border-left: 4px solid var(--parcial); }
+.falta--etica { border-left: 4px solid var(--marino); }
+
+.motivos { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.motivo { padding: 0.55rem 0.8rem; border-radius: var(--radio-s); background: var(--papel); border-left: 3px solid var(--linea); }
+.motivo--resuelta { border-left-color: var(--etica); }
+.motivo--fallida, .motivo--archivada, .motivo--propuesta { border-left-color: var(--riesgosa); }
+.motivo--invasiva, .motivo--acusacion, .motivo--errores { border-left-color: var(--parcial); }
+
+.resumen-investigaciones { margin-top: 2rem; }
+.investigaciones-final { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.8rem; }
+.investigacion-final {
+  padding: 0.9rem 1rem; border: 1px solid var(--linea); border-radius: var(--radio-m); background: var(--papel-hoja);
+}
+.investigacion-final p { margin: 0.25rem 0 0; }
+.investigacion-final .sello { margin-top: 0.4rem; }
+.investigacion-final__titulo { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .careo__linea { grid-template-columns: 1fr; gap: 0.1rem; }
+  .careo__quien { text-align: left; }
+  .careo__linea--narracion { padding-left: 0; }
+}

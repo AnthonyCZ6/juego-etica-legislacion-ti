@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficial de Cumplimiento · Juego sobre ética y legislación de las TI</title>
+  <meta name="description" content="Juego educativo: toma decisiones como Oficial de Ética y Cumplimiento de una startup mexicana ficticia y aprende ética y legislación de las TI.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/mundo.css">
+  <link rel="stylesheet" href="css/investigacion.css">
+</head>
+<body>
+  <main id="principal" class="principal" tabindex="-1">
+    <div class="escenario" id="escenario">
+      <div class="vista-mundo" id="vista-mundo">
+        <canvas id="lienzo" class="mundo__lienzo" width="416" height="256" role="img"
+          aria-label="Vista desde arriba de la oficina de Ajolote Labs. Arriba: sala de juntas, área de equipo y cuarto de servidores. Abajo: recepción con la entrada, tu oficina de Cumplimiento, dirección y soporte. Un pasillo las une. Cada zona aparece al acercarte a ella; lo pendiente se nota en la oficina misma.">
+          Oficina de Ajolote Labs en 2D.
+        </canvas>
+        <p class="rotulo-zona" id="rotulo-zona" aria-hidden="true" hidden></p>
+        <p class="controles">
+          Camina con <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> o <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>,
+          o haz clic o toca el piso. Habla con las personas y revisa objetos con <kbd>E</kbd>.
+        </p>
+        <div class="hud">
+          <p class="mundo__mensaje" id="mensaje-mundo" hidden></p>
+        </div>
+      </div>
+      <div class="panel" id="panel" hidden></div>
+    </div>
+  </main>
+
+  <div id="anuncio" class="solo-lector" aria-live="polite"></div>
+
+  <footer class="pie">
+    <nav aria-label="Herramientas e información del juego">
+      <!-- Atajos para jugar sin ver el lienzo: solo aparecen al llegar a ellos con el teclado. -->
+      <button type="button" class="enlace solo-enfoque" data-abrir="dialogo-agenda">Agenda de pendientes</button>
+      <button type="button" class="enlace solo-enfoque" data-abrir="dialogo-computadora">Tu computadora</button>
+      <button type="button" class="enlace" data-abrir="dialogo-como-jugar">Cómo jugar</button>
+      <button type="button" class="enlace" data-abrir="dialogo-libreta">Libreta (<span id="contador-libreta">0</span>)</button>
+      <button type="button" class="enlace" data-abrir="dialogo-expediente">Expediente legal (<span id="contador-expediente">0</span>)</button>
+      <button type="button" class="enlace" data-abrir="dialogo-privacidad">Aviso de privacidad</button>
+      <button type="button" class="enlace" data-abrir="dialogo-terminos">Términos de uso</button>
+      <button type="button" class="enlace" data-abrir="dialogo-creditos">Créditos y licencia</button>
+    </nav>
+    <p>Proyecto académico · Ética y Legislación en TI (E-ELTI-3) · UTEZ. Ajolote Labs, sus productos y personajes son ficticios.</p>
+  </footer>
+
+  <!-- Ventanas de información -->
+  <dialog id="dialogo-como-jugar" class="dialogo" aria-labelledby="titulo-como-jugar">
+    <h2 id="titulo-como-jugar" tabindex="-1" autofocus>Cómo jugar</h2>
+    <p>Eres la persona responsable de <strong>ética y cumplimiento</strong> de Ajolote Labs. Nadie te dirá a dónde ir: recorre la oficina, descubre qué está pasando y decide qué atender. En cada caso lee la situación, identifica a las partes interesadas y elige qué hacer.</p>
+    <h3>Moverte por la oficina</h3>
+    <ul>
+      <li><strong>Teclado:</strong> camina con las flechas o con W, A, S y D. Pulsa E, Enter o Espacio para hablar con alguien o revisar lo que tengas enfrente.</li>
+      <li><strong>Ratón o pantalla táctil:</strong> haz clic o toca el piso para caminar, o toca a una persona u objeto para acercarte.</li>
+      <li>Escape cierra un caso abierto sin resolverlo: seguirá pendiente en su lugar.</li>
+    </ul>
+    <h3>Pistas: lo que pasa en la oficina</h3>
+    <ul>
+      <li><strong>📞 El teléfono de tu oficina suena</strong> cuando alguien llama.</li>
+      <li><strong>📧 Tu computadora muestra un sobre</strong> cuando llega un correo.</li>
+      <li><strong>💬 Un globo "…"</strong> sobre alguien significa que quiere hablar contigo; si convoca una reunión, camina a la sala de juntas.</li>
+      <li><strong>🎫 Una nota amarilla en soporte</strong> es un ticket nuevo, y <strong>🚨 los monitores en rojo</strong> del cuarto de servidores, una alerta.</li>
+      <li><strong>💼 Los clientes</strong> entran por la recepción y esperan en la sala de juntas.</li>
+    </ul>
+    <h3>Lo que nadie te anuncia</h3>
+    <ul>
+      <li>No todo llega como correo o llamada: algunas cosas pasan en silencio. Si algo en la oficina te parece <strong>fuera de lugar</strong>, revísalo; si alguien comenta algo raro, pregunta.</li>
+      <li>Lo que encuentres se anota en tu <strong>📓 Libreta</strong> (en el pie de página). Ahí ves tus pistas y puedes archivar una investigación si no logras resolverla.</li>
+      <li>Cuando creas saber quién es responsable, habla con esa persona y <strong>confróntala</strong>: por cada excusa que dé, presenta la prueba de tu libreta que la desmiente.</li>
+      <li>Investigar también tiene reglas: <strong>acusar sin pruebas</strong> o <strong>revisar lo que es privado</strong> (un celular, un correo personal) tiene consecuencias, y eso no cuenta como prueba.</li>
+      <li>Al final sabrás qué pasaba en silencio, incluido lo que no descubriste.</li>
+    </ul>
+    <h3>Monedas, oficinas y clientes</h3>
+    <ul>
+      <li>Cada <strong>buena decisión</strong> da monedas (las parciales, menos). Una <strong>decisión riesgosa</strong> deteriora la oficina donde ocurrió: papeles tirados, manchas, plantas secas.</li>
+      <li>En <strong>tu computadora</strong> (la de las barras de colores, en tu oficina de Cumplimiento) revisas los indicadores y gastas monedas para <strong>mejorar o reparar</strong> cada oficina.</li>
+      <li>El <strong>prestigio</strong> (niveles de mejora menos daños) decide qué clientes llegan: negocios locales, instituciones o clientes corporativos, que pagan más y traen dilemas más delicados.</li>
+    </ul>
+    <h3>Indicadores</h3>
+    <p>Se consultan en tu computadora; su pantalla parpadea cuando algo cambió desde tu última revisión.</p>
+    <ul>
+      <li><strong>⚖️ Cumplimiento legal:</strong> qué tanto respeta la empresa la ley.</li>
+      <li><strong>⭐ Reputación:</strong> cómo la ve la sociedad.</li>
+      <li><strong>🤝 Confianza de usuarios:</strong> en cada cierre de mes, la confianza alta genera ingresos y la baja los reduce.</li>
+      <li><strong>💰 Finanzas:</strong> los recursos de la empresa. Actuar con ética a veces cuesta a corto plazo.</li>
+    </ul>
+    <p>Si algún indicador llega a 0, la empresa entra en <strong>crisis</strong>: un fondo de rescate te deja seguir, pero queda registrado.</p>
+    <h3>Tipos de casos</h3>
+    <ul>
+      <li><strong>Consecuencias:</strong> algunas decisiones regresan más adelante.</li>
+      <li><strong>Investigaciones:</strong> nadie te las encarga; las descubres y las resuelves con pruebas.</li>
+      <li><strong>Reuniones con clientes:</strong> una empresa externa te pide cosas una por una; respóndele con un fundamento de tu expediente legal (lo que has aprendido) o acepta lo que pide y asume las consecuencias.</li>
+      <li><strong>Terminar la jornada:</strong> sal por la puerta de la recepción cuando quieras. Lo que no hayas descubierto cuenta en tu reporte.</li>
+    </ul>
+    <h3>Sin ver la pantalla</h3>
+    <p>Con el teclado, al final de la página aparecen dos atajos: <strong>Agenda de pendientes</strong> (lista lo que hay por atender y te lleva hasta ahí) y <strong>Tu computadora</strong>. Lo nuevo en la oficina también se anuncia a los lectores de pantalla.</p>
+    <h3>Retroalimentación</h3>
+    <p>Después de cada respuesta verás si fue <strong>✅ ética y legal</strong>, <strong>⚠️ parcial</strong> o <strong>❌ riesgosa</strong>, la explicación, la lente ética que la sustenta y su fundamento legal. Cada fundamento se guarda en tu <strong>Expediente legal</strong>.</p>
+    <p>Al final recibirás un reporte con tu desempeño en cada unidad del temario.</p>
+    <form method="dialog"><button class="boton">Entendido</button></form>
+  </dialog>
+
+  <dialog id="dialogo-computadora" class="dialogo dialogo--ancho" aria-labelledby="titulo-computadora">
+    <h2 id="titulo-computadora" tabindex="-1" autofocus>Tu computadora</h2>
+    <div id="computadora-resumen"></div>
+    <h3>Indicadores de Ajolote Labs</h3>
+    <p>Junto a cada valor verás cuánto cambió desde la última vez que revisaste esta computadora.</p>
+    <section class="tablero" id="tablero" aria-label="Indicadores de la empresa"></section>
+    <p class="nota">Verde: bien. Ámbar: atención. Rojo: riesgo. Si un indicador llega a 0, la empresa entra en crisis.</p>
+    <h3>Oficinas</h3>
+    <p>Mejora las oficinas para ganar prestigio y atraer mejores clientes; repara las que dañaron las malas decisiones.</p>
+    <div id="computadora-oficinas"></div>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-agenda" class="dialogo" aria-labelledby="titulo-agenda">
+    <h2 id="titulo-agenda" tabindex="-1" autofocus>Agenda de pendientes</h2>
+    <p>Lo que hay por atender en la oficina. Elige "Ir" para caminar hasta ahí y abrirlo.</p>
+    <div id="lista-pendientes"></div>
+    <p class="nota">¿Ya terminaste? <button type="button" class="enlace" data-abrir="dialogo-terminar">Terminar la jornada</button></p>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-examinar" class="dialogo dialogo--examinar" aria-labelledby="titulo-examinar">
+    <h2 id="titulo-examinar" tabindex="-1" autofocus></h2>
+    <div id="examinar-cuerpo" class="examen"></div>
+    <div id="examinar-acciones" class="acciones"></div>
+  </dialog>
+
+  <dialog id="dialogo-terminar" class="dialogo" aria-labelledby="titulo-terminar">
+    <h2 id="titulo-terminar" tabindex="-1" autofocus>¿Terminar la jornada?</h2>
+    <p id="terminar-nota"></p>
+    <div class="acciones">
+      <button type="button" class="boton boton--primario" id="terminar-confirmar">Terminar la jornada</button>
+      <form method="dialog"><button class="boton boton--secundario">Seguir trabajando</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="dialogo-libreta" class="dialogo dialogo--ancho" aria-labelledby="titulo-libreta">
+    <h2 id="titulo-libreta" tabindex="-1" autofocus>Libreta de investigación</h2>
+    <p>Lo que has descubierto por tu cuenta. Cuando tengas pruebas, habla con quien creas responsable para confrontarlo.</p>
+    <div id="lista-libreta" class="libreta"></div>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-expediente" class="dialogo dialogo--ancho" aria-labelledby="titulo-expediente">
+    <h2 id="titulo-expediente" tabindex="-1" autofocus>Expediente legal</h2>
+    <p>Fundamentos legales y éticos que has descubierto durante la partida.</p>
+    <div id="lista-expediente"></div>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-privacidad" class="dialogo" aria-labelledby="titulo-privacidad">
+    <h2 id="titulo-privacidad" tabindex="-1" autofocus>Aviso de privacidad</h2>
+    <p><strong>Responsable:</strong> el equipo desarrollador del proyecto (ver Créditos), con fines exclusivamente académicos.</p>
+    <p><strong>Datos personales que se recaban:</strong> ninguno. El juego no solicita nombre, correo ni ningún otro dato, no usa cookies, no tiene analítica ni publicidad y no guarda información en tu dispositivo. Tu progreso existe solo mientras la pestaña está abierta.</p>
+    <p><strong>Funcionamiento sin conexión:</strong> todo el juego se ejecuta en tu navegador; no envía información a ningún servidor.</p>
+    <p><strong>Si se juega desde un sitio web:</strong> el servicio de alojamiento (por ejemplo, GitHub Pages) puede registrar datos técnicos como la dirección IP conforme a su propia política de privacidad, ajena a este proyecto.</p>
+    <p><strong>Derechos ARCO:</strong> al no tratar datos personales, no hay datos que consultar, rectificar, cancelar u oponerse a su uso. Para cualquier duda, contacta al equipo por los medios indicados en Créditos.</p>
+    <p><strong>Fundamento:</strong> Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+    <p><small>Última actualización: noviembre de 2026.</small></p>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-terminos" class="dialogo" aria-labelledby="titulo-terminos">
+    <h2 id="titulo-terminos" tabindex="-1" autofocus>Términos de uso</h2>
+    <ol>
+      <li><strong>Finalidad educativa.</strong> Este juego es un proyecto académico para aprender ética y legislación de las tecnologías de la información.</li>
+      <li><strong>No es asesoría legal.</strong> La información legal es una síntesis con fines didácticos. Para casos reales consulta los textos oficiales vigentes y a un profesional del derecho.</li>
+      <li><strong>Contenido ficticio.</strong> La empresa, sus productos, personas y situaciones son ficticios; cualquier parecido con la realidad es coincidencia.</li>
+      <li><strong>Uso y distribución.</strong> Puedes usar, compartir y modificar el juego conforme a la licencia indicada en Créditos.</li>
+      <li><strong>Sin garantía.</strong> El juego se ofrece "tal cual", sin garantías de ningún tipo.</li>
+    </ol>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="dialogo-creditos" class="dialogo" aria-labelledby="titulo-creditos">
+    <h2 id="titulo-creditos" tabindex="-1" autofocus>Créditos y licencia</h2>
+    <h3>Equipo</h3>
+    <p>[Nombres de las personas integrantes del equipo y grupo]</p>
+    <p>Asignatura: Ética y Legislación en Tecnologías de la Información (E-ELTI-3), Ingeniería en Tecnologías de la Información e Innovación Digital, Universidad Tecnológica Emiliano Zapata del Estado de Morelos.</p>
+    <p>Docente: Mtra. Iris Nayeli Corona Aceves.</p>
+    <h3>Licencia</h3>
+    <p>[Licencia por definir: ver README]</p>
+    <h3>Recursos de terceros</h3>
+    <ul>
+      <li>Los gráficos 2D (la oficina, sus personajes y el ajolote, en pixel art) son originales de este proyecto y se dibujan con código en el navegador.</li>
+      <li>El juego no usa imágenes, música, tipografías ni librerías de terceros.</li>
+      <li>Los textos usan las tipografías del sistema operativo de cada dispositivo.</li>
+      <li>Los íconos son emojis Unicode que dibuja la tipografía de emojis del sistema operativo (propiedad de sus respectivos titulares).</li>
+    </ul>
+    <h3>Fuentes consultadas</h3>
+    <ul>
+      <li>Constitución Política de los Estados Unidos Mexicanos y leyes federales vigentes (Cámara de Diputados, Diario Oficial de la Federación).</li>
+      <li>Reglamento (UE) 2024/1689 de Inteligencia Artificial (EUR-Lex).</li>
+      <li>Recomendación sobre la Ética de la Inteligencia Artificial (UNESCO, 2021).</li>
+      <li>Código de Ética y Conducta Profesional de la ACM (2018) y Código de Ética de la Ingeniería de Software ACM/IEEE-CS.</li>
+      <li>Informe Belmont (1979) y lineamientos éticos de la AoIR (2019).</li>
+    </ul>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/datos/fundamentos.js"></script>
+  <script src="js/datos/acto1.js"></script>
+  <script src="js/datos/acto2.js"></script>
+  <script src="js/datos/acto3.js"></script>
+  <script src="js/datos/acto4.js"></script>
+  <script src="js/datos/clientes.js"></script>
+  <script src="js/datos/investigaciones1.js"></script>
+  <script src="js/datos/investigaciones2.js"></script>
+  <script src="js/datos/investigaciones3.js"></script>
+  <script src="js/datos/investigaciones4.js"></script>
+  <script src="js/economia.js"></script>
+  <script src="js/investigacion.js"></script>
+  <script src="js/negociacion.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/mundo/oficina.js"></script>
+  <script src="js/mundo/zonas.js"></script>
+  <script src="js/mundo/camara.js"></script>
+  <script src="js/ui/sprites.js"></script>
+  <script src="js/ui/utileria.js"></script>
+  <script src="js/ui/escenografia.js"></script>
+  <script src="js/ui/niebla.js"></script>
+  <script src="js/ui/caminante.js"></script>
+  <script src="js/ui/personajes.js"></script>
+  <script src="js/ui/mundo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/ui/libreta.js"></script>
+  <script src="js/ui/computadora.js"></script>
+  <script src="js/ui/confrontacion.js"></script>
+  <script src="js/ui/negociacion.js"></script>
+  <script src="js/ui/pantallas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
