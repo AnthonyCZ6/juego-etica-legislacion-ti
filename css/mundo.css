@@ -1,0 +1,140 @@
+/*
+ * Escenario 2D a pantalla completa: la oficina en pixel art (canvas) ocupa toda la ventana salvo el
+ * pie compacto, y una cámara sigue a la persona jugadora. Encima flotan la ayuda de controles, el
+ * nombre de cada zona que se carga y el cuadro de diálogo estilo RPG. No hay tarjeta del caso:
+ * lo pendiente se nota en la oficina misma.
+ * El panel con cada pantalla del juego se abre sobre la oficina; en pantallas chicas o muy bajas
+ * deja de flotar y ocupa la página (la oficina se oculta).
+ */
+
+:root {
+  --mundo-vacio: #0f181c; /* lo que aún no carga; igual a VACIO en js/ui/niebla.js */
+  --dialogo-fondo: #13232a;
+  --dialogo-texto: #fdfaf3;
+  --dialogo-borde: #f5e7c8;
+}
+
+/* ── Escenario ──────────────────────────────────────────────────────────── */
+/* La página mide exactamente la ventana (css/estilos.css): la oficina se queda con todo lo que deja
+   libre el pie, sin barra de desplazamiento. */
+.escenario {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.vista-mundo {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  background: var(--mundo-vacio);
+}
+
+.mundo__lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ── Nombre de la zona que acaba de cargar ──────────────────────────────── */
+.rotulo-zona {
+  position: absolute; top: clamp(3.75rem, 14%, 7.5rem); left: 50%; z-index: 1;
+  margin: 0; padding: 0.2rem 1.2rem 0.35rem;
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.6vw, 2.25rem);
+  line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap;
+  color: var(--dialogo-texto);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: rotulo-zona 2.4s var(--curva) both;
+}
+.rotulo-zona::before, .rotulo-zona::after {
+  content: ""; position: absolute; top: 55%;
+  width: clamp(1.25rem, 3vw, 2.5rem); height: 2px;
+  background: var(--dialogo-borde); opacity: 0.75;
+}
+.rotulo-zona::before { right: 100%; }
+.rotulo-zona::after { left: 100%; }
+@keyframes rotulo-zona {
+  0% { opacity: 0; transform: translate(-50%, -0.75rem); }
+  16% { opacity: 1; transform: translate(-50%, 0); }
+  78% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0.35rem); }
+}
+
+/* ── Ayuda de controles ─────────────────────────────────────────────────── */
+.controles {
+  position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1;
+  max-width: min(30rem, calc(100% - 1.5rem));
+  margin: 0; padding: 0.4rem 0.75rem;
+  font-size: 0.78rem; line-height: 1.75;
+  color: var(--dialogo-texto);
+  background: color-mix(in srgb, var(--dialogo-fondo) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dialogo-borde) 22%, transparent);
+  border-radius: var(--radio-s);
+  backdrop-filter: blur(4px);
+}
+.controles kbd {
+  display: inline-block; min-width: 1.35rem; margin: 0 0.08rem; padding: 0 0.3rem;
+  font-family: var(--fuente-mono); font-size: 0.72rem; line-height: 1.3rem; text-align: center;
+  color: #1d2a30; background: #fdfaf3; border: 1px solid #c9c4b8; border-bottom-width: 2px; border-radius: 4px;
+}
+
+/* ── Interfaz sobre la oficina: cuadro de diálogo ───────────────────────── */
+.hud {
+  position: absolute; left: 50%; bottom: clamp(0.75rem, 2.5vh, 1.5rem); z-index: 1;
+  width: min(46rem, calc(100% - 1.5rem));
+  display: flex; flex-direction: column; gap: 0.6rem;
+  transform: translateX(-50%);
+  pointer-events: none; /* los huecos entre tarjetas dejan pasar el clic a la oficina */
+}
+.hud > * { pointer-events: auto; }
+
+/* Cuadro de diálogo de las personas y objetos de la oficina */
+.mundo__mensaje {
+  margin: 0; padding: 0.75rem 1rem;
+  font-size: clamp(0.85rem, 0.78rem + 0.35vw, 1rem); line-height: 1.45;
+  color: var(--dialogo-texto); background: color-mix(in srgb, var(--dialogo-fondo) 94%, transparent);
+  border: 3px double var(--dialogo-borde); border-radius: var(--radio-s);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  animation: entrar var(--duracion-normal) var(--curva);
+}
+.mundo__mensaje strong { display: block; margin-bottom: 0.15rem; font-family: var(--fuente-mono); font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase; color: #f5b65c; }
+
+/* ── Panel con las pantallas del juego ──────────────────────────────────── */
+.panel {
+  position: absolute; inset: 0; z-index: 2;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--papel) 58%, transparent);
+  backdrop-filter: blur(4px);
+}
+.panel > .pantalla {
+  max-width: 50rem; margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.1rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio-m);
+  box-shadow: var(--sombra-elevada);
+}
+.pantalla__volver { margin: -0.4rem 0 0.9rem -0.6rem; }
+
+/* ── Pantallas chicas o muy bajas: el panel ocupa la página ─────────────── */
+@media (max-width: 720px), (max-height: 560px) {
+  /* Con el panel a toda la página, la página vuelve a crecer y desplazarse con su contenido. */
+  body:has(.escenario--con-panel) { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .escenario--con-panel { flex: none; }
+  .escenario--con-panel .vista-mundo { display: none; }
+  .panel { position: static; overflow: visible; padding: 0.75rem 0.5rem 2.5rem; background: none; backdrop-filter: none; }
+  .panel > .pantalla { padding: 0.5rem 0.25rem 0; background: none; border: 0; box-shadow: none; }
+}
+
+@media (max-width: 720px) {
+  .controles { display: none; }
+}
+
+/* Pantallas muy bajas (celular acostado): mientras se explora, el pie cede su espacio a la oficina;
+   vuelve a verse en las pantallas del juego (portada, casos, resultados). */
+@media (max-height: 560px) {
+  body:not(:has(.escenario--con-panel)) .pie { display: none; }
+}

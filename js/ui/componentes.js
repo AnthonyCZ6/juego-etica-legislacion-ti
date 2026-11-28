@@ -66,7 +66,10 @@ JUEGO.ui = (function (config, fundamentos) {
     return (valor > 0 ? '+' : '') + valor;
   }
 
-  /** Crea o actualiza los medidores del tablero; resalta los que cambiaron. */
+  /**
+   * Crea o actualiza los medidores del tablero; resalta los que cambiaron desde la actualización
+   * anterior y muestra cuánto (p. ej., "+6").
+   */
   function actualizarTablero(contenedor, indicadores) {
     config.indicadores.forEach(function (indicador) {
       const valor = indicadores[indicador.id];
@@ -78,21 +81,26 @@ JUEGO.ui = (function (config, fundamentos) {
               el('span', { texto: indicador.icono, atributos: { 'aria-hidden': 'true' } }),
               el('span', { clase: 'medidor__texto', texto: ' ' + indicador.nombre }),
             ]),
-            el('span', { clase: 'medidor__valor' }),
+            el('span', { clase: 'medidor__cifras' }, [
+              el('span', { clase: 'medidor__cambio' }),
+              el('span', { clase: 'medidor__valor' }),
+            ]),
           ]),
           el('div', { clase: 'medidor__barra', atributos: { 'aria-hidden': 'true' } }, [el('div', { clase: 'medidor__relleno' })]),
         ]);
         contenedor.append(medidor);
       }
       const anterior = Number(medidor.dataset.valor);
+      const cambio = Number.isNaN(anterior) ? 0 : valor - anterior;
       medidor.dataset.valor = String(valor);
       medidor.dataset.nivel = nivel(valor);
       medidor.querySelector('.medidor__valor').textContent = String(valor);
+      medidor.querySelector('.medidor__cambio').textContent = cambio ? formatoEfecto(cambio) : '';
       medidor.querySelector('.medidor__relleno').style.transform = 'scaleX(' + valor / config.maximo + ')';
       medidor.classList.remove('medidor--sube', 'medidor--baja');
-      if (!Number.isNaN(anterior) && anterior !== valor) {
+      if (cambio) {
         void medidor.offsetWidth; // reinicia la animación
-        medidor.classList.add(valor > anterior ? 'medidor--sube' : 'medidor--baja');
+        medidor.classList.add(cambio > 0 ? 'medidor--sube' : 'medidor--baja');
       }
     });
   }
@@ -158,6 +166,7 @@ JUEGO.ui = (function (config, fundamentos) {
     parrafos: parrafos,
     barajar: barajar,
     actualizarTablero: actualizarTablero,
+    nivel: nivel,
     chipsEfectos: chipsEfectos,
     listaFundamentos: listaFundamentos,
     sello: sello,

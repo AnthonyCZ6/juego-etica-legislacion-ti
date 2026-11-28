@@ -77,9 +77,11 @@
 /* Garantiza que el atributo hidden gane sobre reglas como display: grid. */
 [hidden] { display: none !important; }
 
+/* La página mide exactamente la ventana: oficina 2D y pie, sin barra de desplazamiento. */
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   font-family: var(--fuente-texto);
@@ -111,64 +113,36 @@ strong { font-weight: 650; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-.saltar {
-  position: absolute; left: 1rem; top: -4rem; z-index: 20;
-  padding: 0.6rem 1rem; background: var(--marino); color: var(--sobre-marino);
-  border-radius: var(--radio-s); text-decoration: none;
+/* Atajo que solo aparece al llegar con el teclado (los indicadores viven en una computadora de la oficina). */
+.solo-enfoque:not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.saltar:focus { top: 1rem; }
 
 .nota { color: var(--tinta-suave); font-size: 0.92rem; }
 
-/* ── Encabezado y tablero ───────────────────────────────────────────────── */
-.encabezado {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--papel) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--linea);
-}
-
-.encabezado__barra, .tablero, .progreso {
-  max-width: 72rem; margin: 0 auto; padding-inline: clamp(1rem, 3vw, 2rem);
-}
-
-.encabezado__barra {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding-block: 0.7rem;
-}
-
-.marca { display: flex; align-items: center; gap: 0.75rem; }
-.marca__icono {
-  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  background: var(--marino); border-radius: 50%; font-size: 1.15rem;
-}
-.marca__titulo { margin: 0; font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.1rem; }
-.marca__subtitulo { margin: 0; font-size: 0.8rem; color: var(--tinta-suave); }
-
-.encabezado__acciones { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
-
-.contador {
-  display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 0.35rem;
-  margin-left: 0.25rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-  background: var(--marino); color: var(--sobre-marino);
-}
-
+/* ── Tablero de indicadores (ventana de la computadora de indicadores) ──── */
 .tablero {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 1.2rem;
-  padding-block: 0.2rem 0.55rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem 1.75rem;
+  margin: 1.25rem 0 1rem; padding: 1.1rem 1.25rem;
+  background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio-m);
 }
 
-.medidor { font-size: 0.8rem; }
-.medidor__cabecera { display: flex; justify-content: space-between; gap: 0.5rem; }
+.medidor { font-size: 0.95rem; }
+.medidor__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .medidor__nombre { color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.medidor__valor { font-family: var(--fuente-mono); font-weight: 700; }
+.medidor__cifras { display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.medidor__valor { display: inline-block; font-family: var(--fuente-mono); font-weight: 700; font-size: 1.15rem; }
+.medidor__cambio { font-family: var(--fuente-mono); font-size: 0.8rem; font-weight: 700; }
+.medidor--sube .medidor__cambio { color: var(--etica); }
+.medidor--baja .medidor__cambio { color: var(--riesgosa); }
 .medidor__barra {
-  height: 0.45rem; margin-top: 0.2rem; border-radius: 999px; overflow: hidden;
+  height: 0.6rem; margin-top: 0.3rem; border-radius: 999px; overflow: hidden;
   background: var(--papel-hundido); box-shadow: inset 0 0 0 1px var(--linea);
 }
 .medidor__relleno {
   height: 100%; transform-origin: left center; transform: scaleX(0.5);
-  background: var(--marino);
+  background: var(--etica);
   transition: transform var(--duracion-normal) var(--curva), background-color var(--duracion-normal);
 }
 .medidor[data-nivel="medio"] .medidor__relleno { background: var(--parcial); }
@@ -179,18 +153,46 @@ strong { font-weight: 650; }
 
 @keyframes pulso-sube { 0% { color: var(--etica); transform: translateY(-3px); } 100% { transform: none; } }
 @keyframes pulso-baja { 0% { color: var(--riesgosa); transform: translateY(3px); } 100% { transform: none; } }
-.medidor__valor { display: inline-block; }
 
-.progreso {
-  margin-block: 0; padding-block: 0 0.5rem;
-  font-family: var(--fuente-mono); font-size: 0.75rem; letter-spacing: 0.02em; color: var(--tinta-suave);
+/* ── Tu computadora: resumen y tienda de mejoras ────────────────────────── */
+.computadora__datos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem;
+  list-style: none; padding: 0; margin: 0.25rem 0 0.75rem;
+}
+.computadora__dato {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.6rem;
+  padding: 0.65rem 0.85rem; border-radius: var(--radio-m);
+  background: var(--papel); border: 1px solid var(--linea);
+}
+.computadora__icono { grid-row: 1 / span 2; align-self: center; font-size: 1.4rem; }
+.computadora__etiqueta { font-size: 0.78rem; color: var(--tinta-suave); }
+.computadora__valor { font-family: var(--fuente-mono); font-size: 1.05rem; }
+
+.tienda { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+.tienda__fila {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  padding: 0.6rem 0.85rem; border-radius: var(--radio-m);
+  background: var(--papel); border: 1px solid var(--linea); border-left: 4px solid var(--marino);
+}
+.tienda__fila--danada { border-left-color: var(--riesgosa); }
+.tienda__info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.tienda__nombre { font-weight: 650; }
+.tienda__nivel { color: var(--parcial); letter-spacing: 0.1em; }
+.tienda__dano { font-size: 0.85rem; color: var(--riesgosa); }
+.tienda__botones { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tienda__boton { padding: 0.4rem 0.8rem; font-size: 0.88rem; }
+.tienda__maximo { font-size: 0.85rem; font-weight: 650; color: var(--etica); }
+
+/* ── Agenda de pendientes (accesible) ───────────────────────────────────── */
+.agenda { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+.agenda__elemento {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.55rem 0.8rem; border-radius: var(--radio-s); background: var(--papel); border: 1px solid var(--linea);
 }
 
 /* ── Contenido principal ────────────────────────────────────────────────── */
-.principal {
-  flex: 1; width: 100%; max-width: 50rem; margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
-}
+/* La oficina 2D ocupa todo el ancho y el alto libre; cada pantalla limita su ancho de lectura en css/mundo.css. */
+.principal { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
 .principal:focus { outline: none; }
 
 .pantalla { animation: entrar var(--duracion-normal) var(--curva); }
@@ -246,6 +248,8 @@ strong { font-weight: 650; }
 .portada__bloque h2 { margin-top: 0; }
 .portada__unidades { padding-left: 1.1rem; margin: 0; }
 .portada__unidades li { margin-bottom: 0.35rem; }
+/* La segunda tarjeta baja 1.2rem (ver arriba): la nota que sigue necesita ese espacio extra. */
+.portada__rejilla + .nota { margin-top: 2.6rem; }
 
 /* ── Introducción de acto ───────────────────────────────────────────────── */
 .mensaje-mentor {
@@ -370,6 +374,12 @@ strong { font-weight: 650; }
 .sello--riesgosa { color: var(--riesgosa); background: var(--riesgosa-fondo); }
 
 .retro__etiqueta { font-weight: 700; }
+.retro__monedas, .retro__dano {
+  display: inline-block; margin: 0 0.5rem 1rem 0; padding: 0.35rem 0.85rem;
+  border-radius: 999px; font-weight: 650; font-size: 0.92rem;
+}
+.retro__monedas { background: var(--parcial-fondo); color: var(--parcial); }
+.retro__dano { background: var(--riesgosa-fondo); color: var(--riesgosa); }
 .retro__eleccion { padding: 0.7rem 0.9rem; background: var(--papel); border-radius: var(--radio-s); border: 1px solid var(--linea); }
 .retro__explicacion { font-size: 1.08rem; }
 .retro__lente { padding-left: 0.9rem; border-left: 3px solid var(--acento); color: var(--tinta-suave); }
@@ -441,26 +451,20 @@ strong { font-weight: 650; }
 .dialogo form { margin-top: 1.5rem; }
 .expediente__grupo + .expediente__grupo { margin-top: 1.5rem; }
 
+/* Pie compacto en una línea (se parte en pantallas angostas) para dejarle el alto a la oficina. */
 .pie {
-  border-top: 1px solid var(--linea); padding: 1.2rem clamp(1rem, 3vw, 2rem);
-  text-align: center; font-size: 0.85rem; color: var(--tinta-suave);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.1rem 1.5rem;
+  border-top: 1px solid var(--linea); padding: 0.3rem clamp(1rem, 3vw, 2rem);
+  text-align: center; font-size: 0.78rem; line-height: 1.4; color: var(--tinta-suave);
 }
-.pie nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-bottom: 0.4rem; }
+.pie nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1rem; }
+.pie .enlace { font-size: 0.78rem; }
 .pie p { margin: 0; }
 
 /* ── Adaptación a pantallas pequeñas ────────────────────────────────────── */
 @media (max-width: 720px) {
-  .marca__subtitulo { display: none; }
-  .marca__titulo { font-size: 1rem; line-height: 1.2; }
-  .marca__icono { width: 2rem; height: 2rem; font-size: 1rem; }
-  .encabezado__barra { padding-block: 0.5rem; }
   .boton--fantasma { padding: 0.35rem 0.5rem; font-size: 0.82rem; white-space: nowrap; }
-  /* Medidores compactos: solo ícono y valor; el nombre queda para lectores de pantalla. */
-  .tablero { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem 0.7rem; }
-  .medidor__texto {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
-  }
-  .progreso { font-size: 0.68rem; }
+  .tablero { padding: 0.9rem 1rem; }
   .portada__rejilla, .modelo { grid-template-columns: 1fr; }
   .portada__bloque:nth-child(2) { transform: none; }
   .conteos { grid-template-columns: 1fr; }

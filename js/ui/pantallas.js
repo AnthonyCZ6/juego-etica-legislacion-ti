@@ -1,14 +1,19 @@
 /*
- * Pantallas del juego. Cada función recibe el estado (solo lectura) y las acciones
- * del controlador (js/app.js) y devuelve un nodo listo para mostrarse.
+ * Pantallas del juego. Cada función recibe el estado (solo lectura), el juego ({ actos, contenido })
+ * y las acciones del controlador (js/app.js), y devuelve un nodo listo para mostrarse.
+ * Las pantallas de las investigaciones ocultas (confrontación y su resultado) están en js/ui/confrontacion.js.
  */
 /* global JUEGO */
-JUEGO.pantallas = (function (config, motor, ui) {
+JUEGO.pantallas = (function (config, motor, economia, zonas, ui, vistasInvestigacion) {
   'use strict';
 
   const el = ui.el;
   const LETRAS = ['A', 'B', 'C', 'D'];
-  const NUMEROS_ROMANOS = ['I', 'II', 'III', 'IV'];
+
+  function nombreOficina(id) {
+    const zona = zonas.ZONAS.find(function (z) { return z.id === id; });
+    return zona ? zona.nombre : id;
+  }
 
   function pantalla(clase, kicker, titulo, hijos) {
     return el('section', { clase: 'pantalla ' + clase }, [
@@ -26,13 +31,14 @@ JUEGO.pantallas = (function (config, motor, ui) {
   }
 
   // ── Portada ────────────────────────────────────────────────────────────────
-  function portada(estado, actos, acc) {
+  function portada(estado, juego, acc) {
+    const actos = juego.actos;
     return pantalla('pantalla--portada', 'Juego educativo · Ética y legislación de las TI', 'Oficial de Cumplimiento', [
-      el('p', { clase: 'portada__lema', texto: 'Una startup, cuatro etapas y decenas de decisiones. ¿Puede una empresa de tecnología crecer sin pasar por encima de las personas ni de la ley?' }),
+      el('p', { clase: 'portada__lema', texto: 'Una startup, una oficina abierta y decenas de decisiones. ¿Puede una empresa de tecnología crecer sin pasar por encima de las personas ni de la ley?' }),
       el('div', { clase: 'portada__rejilla' }, [
         el('div', { clase: 'portada__bloque' }, [
           el('h2', { texto: 'Tu papel' }),
-          el('p', { texto: 'Acabas de llegar como Oficial de Ética y Cumplimiento de Ajolote Labs. Te llegarán correos, chats, alertas y reuniones. Cada decisión mueve los indicadores de la empresa y algunas regresan más adelante.' }),
+          el('p', { texto: 'Acabas de llegar como Oficial de Ética y Cumplimiento de Ajolote Labs. Nadie te dirá a dónde ir: recorre la oficina y decide qué atender. Y no todo te llegará como correo o llamada: algunas cosas pasan en silencio, y descubrirlas depende de ti. Las buenas decisiones dan monedas para mejorar las oficinas y atraer mejores clientes; las malas las deterioran.' }),
         ]),
         el('div', { clase: 'portada__bloque' }, [
           el('h2', { texto: 'Lo que vas a practicar' }),
@@ -41,32 +47,36 @@ JUEGO.pantallas = (function (config, motor, ui) {
           })),
         ]),
       ]),
-      el('p', { clase: 'nota', texto: 'Duración aproximada: 30 minutos. No se recaba ningún dato personal.' }),
+      el('p', { clase: 'nota', texto: 'Camina con las flechas o WASD (o con clic y toque) e interactúa con E. Duración aproximada: de 45 a 60 minutos (puedes terminar la jornada cuando quieras). No se recaba ningún dato personal.' }),
       acciones([ui.boton('Comenzar', acc.comenzar, 'primario'), ui.boton('Cómo jugar', acc.comoJugar, 'secundario')]),
     ]);
   }
 
-  // ── Introducción de un acto ────────────────────────────────────────────────
-  function introActo(estado, actos, acc) {
-    const acto = actos[estado.actoIdx];
-    const hijos = [
-      el('p', { clase: 'pantalla__unidad', texto: 'Unidad ' + acto.unidad + ' · ' + config.unidades[acto.unidad] }),
-      el('blockquote', { clase: 'mensaje-mentor' }, ui.parrafos(acto.intro.join('\n\n')).concat([
-        el('footer', { texto: '— ' + acto.mentor }),
+  // ── Introducción ───────────────────────────────────────────────────────────
+  const COMO_FUNCIONA = [
+    'Nadie te dirá qué hacer: recorre la oficina. Cada habitación aparece cuando te acercas a ella.',
+    'Fíjate en las pistas: el teléfono que suena, un correo en tu computadora, alguien con un globo "…", una alerta en el cuarto de servidores o un cliente esperando en la sala de juntas.',
+    'No todo se anuncia. Si algo te parece fuera de lugar, revísalo y pregunta: lo que encuentres se anota en tu libreta. Cuando tengas pruebas, plantéaselo a quien creas responsable; acusar sin pruebas o revisar lo que es privado también tiene consecuencias.',
+    'Cada buena decisión, además de mejorar los indicadores, te da monedas. Una mala decisión deja huella en la oficina donde ocurrió.',
+    'Cuando llegue un cliente a la sala de juntas, negocia: por cada cosa que pida, respóndele con un fundamento de tu expediente legal. También puedes aceptar lo que pide, pero eso tiene consecuencias.',
+    'Cuando quieras terminar, sal por la puerta de la recepción: lo que no hayas descubierto se revelará en el reporte final.',
+    'En tu computadora (la de las barras de colores) revisas los indicadores y gastas tus monedas en mejorar o reparar las oficinas. Una oficina con más prestigio atrae a mejores clientes.',
+  ];
+
+  function intro(estado, juego, acc) {
+    const primero = juego.actos[0];
+    return pantalla('pantalla--intro', 'Tu primer día', primero.titulo, [
+      el('blockquote', { clase: 'mensaje-mentor' }, ui.parrafos(primero.intro.join('\n\n')).concat([
+        el('footer', { texto: '— ' + primero.mentor }),
       ])),
-      el('h2', { texto: 'Objetivos de esta etapa' }),
-      lista('lista-objetivos', acto.objetivos),
-    ];
-    if (acto.modeloDecision) {
-      hijos.push(
-        el('h2', { texto: 'Tu herramienta: modelo de toma de decisiones éticas' }),
-        el('ol', { clase: 'modelo' }, acto.modeloDecision.map(function (paso) {
-          return el('li', { clase: 'modelo__paso' }, [el('strong', { texto: paso.paso }), el('span', { texto: paso.descripcion })]);
-        }))
-      );
-    }
-    hijos.push(acciones([ui.boton('Comenzar el acto', acc.iniciarActo, 'primario')]));
-    return pantalla('pantalla--intro', 'Acto ' + NUMEROS_ROMANOS[estado.actoIdx], acto.titulo, hijos);
+      el('h2', { texto: 'Cómo funciona la oficina' }),
+      lista('lista-objetivos', COMO_FUNCIONA),
+      el('h2', { texto: 'Tu herramienta: modelo de toma de decisiones éticas' }),
+      el('ol', { clase: 'modelo' }, primero.modeloDecision.map(function (paso) {
+        return el('li', { clase: 'modelo__paso' }, [el('strong', { texto: paso.paso }), el('span', { texto: paso.descripcion })]);
+      })),
+      acciones([ui.boton('Entrar a la oficina', acc.entrarOficina, 'primario')]),
+    ]);
   }
 
   // ── Casos ──────────────────────────────────────────────────────────────────
@@ -141,11 +151,26 @@ JUEGO.pantallas = (function (config, motor, ui) {
     ];
   }
 
-  function caso(estado, actos, acc) {
-    const c = motor.casoActual(estado, actos);
-    const cuerpo = { decision: casoDecision, clasificacion: casoClasificacion, evento: casoEvento }[c.tipo](c, acc);
-    const kicker = c.tipo === 'evento' ? 'Consecuencia' : (c.tipo === 'clasificacion' ? 'Dictamen' : 'Decisión');
-    return pantalla('pantalla--caso', kicker, c.asunto, [memo(c, cuerpo)]);
+  function kickerDeCaso(c) {
+    if (c.canal === 'cliente') return 'Reunión con cliente · ' + config.nivelesCliente[c.nivel];
+    if (c.tipo === 'evento') return 'Consecuencia';
+    return c.tipo === 'clasificacion' ? 'Dictamen' : 'Decisión';
+  }
+
+  function caso(estado, juego, acc) {
+    const c = motor.casoAbierto(estado, juego.contenido);
+    const cuerpo = c.tipo === 'negociacion'
+      ? JUEGO.vistasNegociacion.cuerpo(c, estado, acc)
+      : { decision: casoDecision, clasificacion: casoClasificacion, evento: casoEvento }[c.tipo](c, acc);
+    const kicker = kickerDeCaso(c);
+    const seccion = pantalla('pantalla--caso', kicker, c.asunto, [memo(c, cuerpo)]);
+    if (acc.volverOficina) {
+      const volver = ui.boton('← Volver a la oficina', acc.volverOficina, 'fantasma');
+      volver.classList.add('pantalla__volver');
+      volver.setAttribute('aria-keyshortcuts', 'Escape');
+      seccion.prepend(volver);
+    }
+    return seccion;
   }
 
   // ── Retroalimentación ──────────────────────────────────────────────────────
@@ -210,52 +235,58 @@ JUEGO.pantallas = (function (config, motor, ui) {
     ];
   }
 
-  function retroalimentacion(estado, actos, acc) {
-    const c = motor.casoActual(estado, actos);
+  /** Monedas ganadas y, si la decisión fue riesgosa, la huella que dejó en la oficina. */
+  function consecuenciasEnLaOficina(resultado) {
+    return [
+      resultado.monedas
+        ? el('p', { clase: 'retro__monedas' }, [el('span', { texto: '🪙 ', atributos: { 'aria-hidden': 'true' } }), 'Ganaste ' + resultado.monedas + ' monedas para mejorar la oficina.'])
+        : null,
+      resultado.dano
+        ? el('p', { clase: 'retro__dano' }, [el('span', { texto: '⚠️ ', atributos: { 'aria-hidden': 'true' } }), 'La decisión dejó huella: ' + nombreOficina(resultado.dano) + ' se deterioró. Puedes repararla desde tu computadora.'])
+        : null,
+    ];
+  }
+
+  function retroalimentacion(estado, juego, acc) {
     const resultado = estado.ultimoResultado;
+    if (resultado.tipo === 'investigacion') return vistasInvestigacion.retroalimentacion(estado, juego, acc);
+    if (resultado.tipo === 'negociacion') return JUEGO.vistasNegociacion.retroalimentacion(estado, juego, acc);
+    const c = motor.casoAbierto(estado, juego.contenido);
     const cuerpo = { decision: retroDecision, clasificacion: retroClasificacion, evento: retroEvento }[c.tipo](c, resultado);
     const titulos = { decision: 'Resultado de tu decisión', clasificacion: 'Resultado de tu dictamen', evento: 'Lo que aprendimos' };
     return pantalla('pantalla--retro', 'Retroalimentación · ' + c.asunto, titulos[c.tipo], [
-      el('div', { clase: 'retro' }, cuerpo),
+      el('div', { clase: 'retro' }, consecuenciasEnLaOficina(resultado).concat(cuerpo)),
       acciones([ui.boton('Continuar', acc.avanzar, 'primario')]),
     ]);
   }
 
-  // ── Fin de acto, crisis y final ────────────────────────────────────────────
-  function conteo(registros) {
-    return ['etica', 'parcial', 'riesgosa'].map(function (calificacion) {
-      const datos = config.calificaciones[calificacion];
-      const cantidad = registros.filter(function (r) { return r.calificacion === calificacion; }).length;
-      return el('li', { clase: 'conteo conteo--' + calificacion }, [el('span', { texto: datos.icono, atributos: { 'aria-hidden': 'true' } }), ' ' + datos.decision + ': ', el('strong', { texto: String(cantidad) })]);
-    });
-  }
-
-  function resumenActo(estado, actos, acc) {
-    const acto = actos[estado.actoIdx];
-    const ids = acto.casos.map(function (c) { return c.id; });
-    const registros = estado.historial.filter(function (r) { return ids.includes(r.casoId); });
-    const ajuste = estado.ajusteActo.finanzas;
+  // ── Cierre de mes, crisis y final ──────────────────────────────────────────
+  function cierre(estado, juego, acc) {
+    const ajuste = estado.cierre.ajuste.finanzas;
     const mensajeAjuste = ajuste >= 0
       ? 'La confianza de las personas usuarias generó ingresos: finanzas ' + ui.formatoEfecto(ajuste) + '.'
       : 'La desconfianza de las personas usuarias redujo los ingresos: finanzas ' + ui.formatoEfecto(ajuste) + '.';
-    const esUltimo = estado.actoIdx === actos.length - 1;
-    return pantalla('pantalla--resumen', 'Fin del acto ' + NUMEROS_ROMANOS[estado.actoIdx], acto.titulo, [
-      el('ul', { clase: 'conteos' }, conteo(registros)),
+    const p = motor.progreso(estado, juego.contenido);
+    return pantalla('pantalla--resumen', 'Cierre del mes ' + estado.cierre.mes, 'Balance del mes', [
       el('p', { clase: 'resumen__ajuste' }, [el('span', { texto: '💰 ', atributos: { 'aria-hidden': 'true' } }), mensajeAjuste]),
-      el('h2', { texto: 'Lo que debes recordar' }),
-      lista('aprendizajes', acto.aprendizajes),
-      acciones([ui.boton(esUltimo ? 'Ver resultados' : 'Siguiente acto', acc.avanzar, 'primario')]),
+      el('ul', { clase: 'conteos' }, [
+        el('li', { clase: 'conteo' }, [el('span', { texto: '🪙', atributos: { 'aria-hidden': 'true' } }), ' Monedas: ', el('strong', { texto: String(estado.monedas) })]),
+        el('li', { clase: 'conteo' }, [el('span', { texto: '🏢', atributos: { 'aria-hidden': 'true' } }), ' Prestigio de la oficina: ', el('strong', { texto: String(economia.prestigio(estado.oficinas)) })]),
+        el('li', { clase: 'conteo' }, [el('span', { texto: '📋', atributos: { 'aria-hidden': 'true' } }), ' Asuntos cerrados: ', el('strong', { texto: p.resueltos + ' de ' + p.total })]),
+      ]),
+      el('p', { clase: 'nota', texto: 'Con tus monedas puedes mejorar o reparar las oficinas desde tu computadora. Una oficina con más prestigio atrae a mejores clientes.' }),
+      acciones([ui.boton('Volver a la oficina', acc.entrarOficina, 'primario')]),
     ]);
   }
 
-  function crisis(estado, actos, acc) {
+  function crisis(estado, juego, acc) {
     const id = motor.indicadorEnCrisis(estado.indicadores);
     const indicador = config.indicadores.find(function (i) { return i.id === id; });
     return pantalla('pantalla--crisis', 'Crisis en Ajolote Labs', indicador.icono + ' ' + indicador.nombre + ' llegó a 0', [
       el('p', { clase: 'crisis__texto', texto: indicador.crisis }),
-      el('p', { texto: 'Un fondo de rescate le da a Ajolote Labs una segunda oportunidad: repetirás este acto y los indicadores por debajo de ' + config.umbralRescate + ' se recuperarán hasta ' + config.umbralRescate + '. Tus decisiones de actos anteriores se conservan.' }),
-      el('p', { clase: 'nota', texto: 'Cada rescate queda registrado en tu reporte final. Repasa la retroalimentación y el expediente legal antes de volver a intentarlo.' }),
-      acciones([ui.boton('Reintentar el acto', acc.reintentar, 'primario'), ui.boton('Ver expediente legal', acc.abrirExpediente, 'secundario')]),
+      el('p', { texto: 'Un fondo de rescate le da a Ajolote Labs una segunda oportunidad: los indicadores por debajo de ' + config.umbralRescate + ' se recuperarán hasta ' + config.umbralRescate + ' y podrás seguir atendiendo los casos pendientes. Tus decisiones anteriores se conservan.' }),
+      el('p', { clase: 'nota', texto: 'Cada rescate queda registrado en tu reporte final. Repasa la retroalimentación y el expediente legal antes de seguir.' }),
+      acciones([ui.boton('Aceptar el rescate y seguir', acc.rescatar, 'primario'), ui.boton('Ver expediente legal', acc.abrirExpediente, 'secundario')]),
     ]);
   }
 
@@ -275,12 +306,13 @@ JUEGO.pantallas = (function (config, motor, ui) {
     ]);
   }
 
-  function final(estado, actos, acc) {
+  function final(estado, juego, acc) {
     const resultado = motor.calcularFinal(estado);
     const reporte = motor.reportePorUnidad(estado.historial);
     return pantalla('pantalla--final', 'Fin de la partida', resultado.icono + ' ' + resultado.titulo, [
       el('p', { clase: 'final__descripcion', texto: resultado.descripcion }),
       el('p', { clase: 'final__integridad' }, ['Índice de integridad: ', el('strong', { texto: motor.indiceIntegridad(estado.historial) + ' %' })]),
+      el('p', { clase: 'nota', texto: 'Clientes atendidos: ' + estado.clientesAtendidos.length + ' · Prestigio de la oficina: ' + economia.prestigio(estado.oficinas) + ' · Monedas sin gastar: ' + estado.monedas + '.' }),
       estado.rescates > 0
         ? el('p', { clase: 'nota', texto: 'Rescates usados tras una crisis: ' + estado.rescates + '. El final "Referente de integridad" requiere terminar sin rescates.' })
         : null,
@@ -295,17 +327,26 @@ JUEGO.pantallas = (function (config, motor, ui) {
         ])]),
         el('tbody', {}, Object.keys(config.unidades).map(function (unidad) { return filaReporte(unidad, reporte[unidad]); })),
       ]),
+      vistasInvestigacion.resumenFinal(estado, juego),
+      el('h2', { texto: 'Lo que debes recordar' }),
+      el('div', { clase: 'aprendizajes-por-unidad' }, juego.actos.map(function (acto) {
+        return el('details', { clase: 'otras' }, [
+          el('summary', { texto: 'Unidad ' + acto.unidad + ': ' + config.unidades[acto.unidad] }),
+          lista('aprendizajes', acto.aprendizajes),
+        ]);
+      })),
       acciones([ui.boton('Jugar de nuevo', acc.reiniciar, 'primario'), ui.boton('Ver expediente legal', acc.abrirExpediente, 'secundario')]),
     ]);
   }
 
   return Object.freeze({
     portada: portada,
-    'intro-acto': introActo,
+    intro: intro,
     caso: caso,
+    confrontacion: vistasInvestigacion.confrontacion,
     retroalimentacion: retroalimentacion,
-    'resumen-acto': resumenActo,
+    cierre: cierre,
     crisis: crisis,
     final: final,
   });
-})(JUEGO.config, JUEGO.motor, JUEGO.ui);
+})(JUEGO.config, JUEGO.motor, JUEGO.economia, JUEGO.zonas, JUEGO.ui, JUEGO.vistasInvestigacion);

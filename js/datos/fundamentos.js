@@ -32,6 +32,12 @@ JUEGO.fundamentos = JUEGO.congelar({
     referencia: 'Principios 1.2 (Evitar daño), 1.4 (Ser justo y no discriminar) y 1.6 (Respetar la privacidad)',
     resumen: 'Las y los profesionales de la computación deben evitar consecuencias dañinas, actuar con justicia sin discriminar y respetar la privacidad de las personas.',
   },
+  'investigacion-interna': {
+    categoria: 'etica',
+    titulo: 'Buenas prácticas de investigación interna',
+    referencia: 'Debido proceso y presunción de inocencia (CPEUM, art. 20, apartado B, fr. I)',
+    resumen: 'Una investigación interna debe ser objetiva, confidencial y basada en evidencia: se acusa con pruebas, no con sospechas. Hay que respetar la presunción de inocencia y el derecho de la persona señalada a dar su versión, y usar fuentes legítimas de la empresa (bitácoras, inventarios, registros), sin invadir su vida privada.',
+  },
   'respuesta-incidentes': {
     categoria: 'etica',
     titulo: 'Respuesta a incidentes de seguridad (NIST SP 800-61)',
@@ -81,6 +87,12 @@ JUEGO.fundamentos = JUEGO.congelar({
     titulo: 'Constitución Política de los Estados Unidos Mexicanos',
     referencia: 'Art. 16, segundo párrafo',
     resumen: 'Toda persona tiene derecho a la protección de sus datos personales, al acceso, rectificación y cancelación de los mismos, así como a manifestar su oposición (derechos ARCO).',
+  },
+  'cpeum-16-comunicaciones': {
+    categoria: 'mexico',
+    titulo: 'Constitución Política de los Estados Unidos Mexicanos',
+    referencia: 'Art. 16 (inviolabilidad de las comunicaciones privadas)',
+    resumen: 'Las comunicaciones privadas son inviolables y la ley sanciona penalmente cualquier acto que atente contra su libertad y privacía, salvo cuando las aporta voluntariamente alguna de las personas que participan en ellas. Revisar sin permiso el celular, el correo o las pertenencias personales de alguien no produce una prueba válida: es otra falta.',
   },
   'lfpdppp-principios': {
     categoria: 'mexico',
