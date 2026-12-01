@@ -4,7 +4,7 @@ Proyecto final de la asignatura **Ética y Legislación en Tecnologías de la In
 
 - **Entrega / evaluación:** diciembre 2026
 - **Docente evaluadora:** Mtra. Iris Nayeli Corona Aceves
-- **Rúbrica completa:** [docs/rubrica-proyecto-final.pdf](docs/rubrica-proyecto-final.pdf)
+- **Rúbrica:** es material de la asignatura y no se publica en el repositorio; cada integrante la guarda en su copia local como `docs/rubrica-proyecto-final.pdf` (git la ignora). Sus criterios están resumidos abajo.
 
 ## Equipo
 
@@ -82,7 +82,7 @@ Cada punto indica dónde lo cubre el juego. El detalle de cada caso está en [do
 - [x] Aviso de privacidad (el juego no recaba datos, y el aviso lo explica)
 - [x] Términos de uso para el jugador
 - [x] Licencia del código y de la obra: [`LICENSE`](LICENSE) (MIT) y [`LICENSE-CONTENIDO.md`](LICENSE-CONTENIDO.md) (CC BY 4.0)
-- [x] Atribución de todos los recursos de terceros: no hay imágenes, música, tipografías ni librerías externas; los emojis, las fuentes consultadas y la rúbrica están acreditados
+- [x] Atribución de todos los recursos de terceros: no hay imágenes, música, tipografías ni librerías externas; los emojis y las fuentes consultadas están acreditados
 - [x] Nombres del equipo en los créditos, en el README y en `LICENSE`
 
 ## El juego: "Oficial de Cumplimiento"
@@ -91,7 +91,9 @@ El jugador es la persona responsable de ética y cumplimiento de **Ajolote Labs*
 
 ### Jugar
 
-Abre `index.html` con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox). No necesita internet, servidor ni instalación.
+En línea: **<https://anthonycz6.github.io/juego-etica-legislacion-ti/>** (GitHub Pages se actualiza solo con cada cambio en `main`, si las pruebas pasan; ver `.github/workflows/pages.yml`).
+
+Sin internet: abre `index.html` con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox). No necesita servidor ni instalación.
 
 ### Probar
 
@@ -140,10 +142,9 @@ Después de cualquier cambio, corre `npm test`.
 │   ├── ui/                       Pantallas, computadora y tienda, libreta y confrontación, y el mundo 2D (escenografía, utilería, personajes, carga de zonas, canvas)
 │   └── app.js                    Controlador: conecta la interfaz y la oficina con el motor
 ├── tests/                        Pruebas del motor, las investigaciones, la economía, el contenido, la oficina, sus zonas y la cámara (node --test)
-├── .github/workflows/            Pruebas automáticas en GitHub Actions
+├── .github/workflows/            Pruebas automáticas (pruebas.yml) y publicación en GitHub Pages (pages.yml)
 └── docs/
-    ├── diseno-del-juego.md       Documento de diseño y mapeo con la rúbrica
-    └── rubrica-proyecto-final.pdf
+    └── diseno-del-juego.md       Documento de diseño y mapeo con la rúbrica
 ```
 
 ## Flujo de trabajo con git
@@ -162,8 +163,8 @@ Prefijos sugeridos para los commits: `feat` (funcionalidad nueva), `fix` (correc
 - **Código** (HTML, CSS, JavaScript, pruebas y gráficos en pixel art dibujados con código): [Licencia MIT](LICENSE).
 - **Contenido** (textos de los casos, las investigaciones, los clientes y los fundamentos en `js/datos/`, y esta documentación): [Creative Commons Atribución 4.0 Internacional](LICENSE-CONTENIDO.md).
 
-Se usan dos licencias porque Creative Commons no está pensada para software. Los detalles, y lo que no cubren (textos legales, códigos de ética citados, emojis y la rúbrica), están en [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md).
+Se usan dos licencias porque Creative Commons no está pensada para software. Los detalles, y lo que no cubren (textos legales, códigos de ética citados y emojis), están en [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md).
 
 Recursos de terceros: ninguno. El juego usa solo tipografías del sistema y emojis Unicode, sin imágenes, música ni librerías externas. Los gráficos 2D en pixel art (oficina, personajes y ajolote) son originales del proyecto y se dibujan con código.
 
-La rúbrica en `docs/` es material de la asignatura (UTEZ) y se incluye solo como referencia interna del equipo.
+La rúbrica de evaluación es material de la asignatura (UTEZ) y no forma parte del repositorio.

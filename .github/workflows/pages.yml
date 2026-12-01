@@ -1,0 +1,51 @@
+# Publica el juego en GitHub Pages cada vez que llega un cambio a main.
+# Solo se publican los archivos del juego (sin docs/ ni tests/), y solo si las pruebas pasan.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una sola publicación a la vez; si llega otra, espera a que termine la que está en curso.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    name: Pruebas y archivos del sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Reunir solo los archivos del juego
+        run: |
+          mkdir _sitio
+          cp -r index.html css js LICENSE LICENSE-CONTENIDO.md _sitio/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sitio
+
+  publicar:
+    name: Publicar
+    needs: construir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

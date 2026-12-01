@@ -22,6 +22,6 @@ El texto legal completo está en <https://creativecommons.org/licenses/by/4.0/le
 - **Textos legales.** Las leyes, reglamentos y normas que el juego cita o resume no son objeto de protección del derecho de autor (art. 14 de la Ley Federal del Derecho de Autor). Los resúmenes son una síntesis didáctica del equipo; para casos reales consulta los textos oficiales.
 - **Códigos de ética y guías.** El Código ACM (2018), el Código ACM/IEEE-CS, el Informe Belmont, los lineamientos de la AoIR, la Recomendación de la UNESCO, la guía NIST SP 800-61 y la norma ISO 26000 pertenecen a sus autores: el juego solo los resume y los atribuye en la ventana "Créditos y licencia".
 - **Emojis.** Los dibuja la tipografía de emojis del sistema operativo de cada dispositivo, propiedad de sus respectivos titulares; el juego no incluye sus archivos.
-- **La rúbrica de evaluación** (`docs/rubrica-proyecto-final.pdf`) es material de la asignatura y de la Universidad Tecnológica Emiliano Zapata del Estado de Morelos. Se incluye solo como referencia del equipo y conserva todos los derechos de su titular.
+- **La rúbrica de evaluación** es material de la asignatura y de la Universidad Tecnológica Emiliano Zapata del Estado de Morelos, que conserva todos sus derechos. No forma parte del repositorio ni del sitio publicado.
 
 Todas las empresas, personas y situaciones del juego son ficticias.
