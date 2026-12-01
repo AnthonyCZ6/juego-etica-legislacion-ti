@@ -282,3 +282,26 @@ test('calificar resume las reglas: ética, parcial o riesgosa', () => {
   assert.ok(!investigacion.agotaErrores(reglas.erroresPermitidos));
   assert.ok(investigacion.agotaErrores(reglas.erroresPermitidos + 1));
 });
+
+test('una prueba equivocada se explica: qué presentaste, por qué no sirve y qué necesitas demostrar', () => {
+  const afirmacion = { dice: 'uno', refuta: ['a'], concede: 'c1', ayuda: 'Demuestra que fue ella.' };
+  assert.deepEqual(plano(investigacion.explicarError(CON_PROPUESTA, afirmacion, 'b')), {
+    presentada: 'B',
+    motivo: reglas.explicaciones.error,
+    ayuda: 'Demuestra que fue ella.',
+  });
+});
+
+test('presentar algo privado se explica con la inviolabilidad de las comunicaciones; sin ayuda propia se usa la general', () => {
+  const explicacion = plano(investigacion.explicarError(CON_PROPUESTA, CON_PROPUESTA.confrontacion.afirmaciones[0], 'p'));
+  assert.equal(explicacion.presentada, 'P');
+  assert.equal(explicacion.motivo, reglas.explicaciones.invasiva);
+  assert.match(explicacion.motivo, /art\. 16/, 'cita el fundamento constitucional');
+  assert.equal(explicacion.ayuda, reglas.explicaciones.ayuda);
+});
+
+test('tras presentar una prueba equivocada, la confrontación recuerda cuál fue para poder explicarla', () => {
+  const estado = motor.presentarEvidencia(confrontando(), contenido, 'b');
+  assert.deepEqual(plano(estado.confrontacion.respuesta), { tipo: 'error', pistaId: 'b' });
+  assert.equal(estado.confrontacion.paso, 0, 'la excusa sigue en pie');
+});

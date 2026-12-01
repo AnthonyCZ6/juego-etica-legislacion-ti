@@ -105,6 +105,7 @@ test('cada negociación está completa: peticiones que se pueden responder, dist
     c.peticiones.forEach((p, i) => {
       noVacio(p.pide, `${ctx}.peticion${i + 1}.pide`);
       noVacio(p.concede, `${ctx}.peticion${i + 1}.concede`);
+      noVacio(p.ayuda, `${ctx}.peticion${i + 1}.ayuda (lo que se explica si el argumento no convence)`);
       validarFundamentos(p.refuta, `${ctx}.peticion${i + 1}`);
     });
     const necesarios = c.peticiones.flatMap((p) => p.refuta);
@@ -172,6 +173,13 @@ test('cada investigación está completa: responsable, oficina, unidad, tipo de 
   assert.equal(tipos.size, 3, 'hay faltas éticas, infracciones y delitos');
 });
 
+test('cada investigación tipificada como delito dice su pena y en qué artículo está', () => {
+  investigaciones.filter((inv) => inv.falta.tipo === 'delito').forEach((inv) => {
+    assert.match(inv.falta.explicacion, /\d+ (días|meses|años)/, `${inv.id}: di la pena de prisión del delito`);
+    assert.match(inv.falta.explicacion, /art(s)?\. \d+/, `${inv.id}: di en qué artículo está el delito`);
+  });
+});
+
 test('cada pista está en un objeto o persona que existe, y las privadas explican qué se ve antes de revisarlas', () => {
   investigaciones.forEach((inv) => {
     const ids = inv.pistas.map((p) => p.id);
@@ -220,6 +228,7 @@ test('cada excusa de la confrontación se puede desmentir con una prueba legíti
       const ctx = `${inv.id}.afirmacion${i + 1}`;
       noVacio(a.dice, `${ctx}.dice`);
       noVacio(a.concede, `${ctx}.concede`);
+      noVacio(a.ayuda, `${ctx}.ayuda (lo que se explica si la prueba no la desmiente)`);
       assert.ok(a.refuta.length > 0, `${ctx}: nada la desmiente`);
       a.refuta.forEach((id) => {
         const pista = investigacion.buscarPista(inv, id);

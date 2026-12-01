@@ -71,21 +71,25 @@
         {
           dice: '—El modelo es matemática pura: tiene 92 % de precisión. No discrimina a nadie.',
           refuta: ['credito-reporte'],
+          ayuda: 'Una precisión alta no dice a quién afectan los errores. Busca resultados que comparen la aprobación entre grupos con el mismo historial de pago.',
           concede: '—Bueno… sí aprueba mucho menos a mujeres y a ciertas colonias.',
         },
         {
           dice: '—Pero nunca usé la variable «sexo». El modelo no sabe quién es mujer.',
           refuta: ['credito-karla'],
+          ayuda: 'Quitar la variable «sexo» no basta si otras variables la sustituyen. Busca qué datos usa el modelo en realidad.',
           concede: '—…El nombre y el código postal hacen lo mismo. Lo sé.',
         },
         {
           dice: '—Además, Diego ya lo sabía y lo aprobó. Yo solo cumplo.',
           refuta: ['credito-diego'],
+          ayuda: 'Dice que Diego lo aprobó. Busca si Diego conocía el problema antes de aprobarlo.',
           concede: '—No le enseñé el reporte. Quería llegar al lanzamiento.',
         },
         {
           dice: '—De todos modos, en México no hay ninguna ley sobre algoritmos.',
           refuta: ['credito-ley'],
+          ayuda: 'Que no haya una ley de IA no deja a los algoritmos sin reglas: aplican las leyes vigentes. Busca qué dice la ley contra la discriminación.',
           concede: 'Iván suspira. —Discriminar es discriminar, lo haga una persona o un modelo.',
         },
       ],
@@ -170,16 +174,19 @@
         {
           dice: '—¿Una cuenta en el foro? No sé nada de foros; yo estoy en Recursos Humanos.',
           refuta: ['doxing-ip', 'doxing-expediente'],
+          ayuda: 'Dice que no sabe nada del foro. Busca desde dónde se creó la cuenta anónima o quién tenía los datos que se publicaron.',
           concede: '—…Sí, la abrí yo. Quería que Daniela dejara de hablar mal de nosotros.',
         },
         {
           dice: '—Daniela publicó mentiras. Era difamación; había que pararla.',
           refuta: ['doxing-capturas'],
+          ayuda: 'Dice que Daniela mintió. Antes de llamarlo difamación, busca si lo que publicó Daniela es cierto.',
           concede: '—Bueno… las capturas son reales. Pero nos hace quedar mal.',
         },
         {
           dice: '—Solo publiqué datos que ella misma nos dio. No inventé nada.',
           refuta: ['doxing-ley'],
+          ayuda: 'Que Daniela diera sus datos a Recursos Humanos para su finiquito no autoriza a publicarlos (principio de finalidad). Busca los límites que marcan la Constitución y la ley de datos personales.',
           concede: '—Nos los dio para su contrato, no para esto. Lo sé.',
         },
       ],
@@ -272,21 +279,25 @@
         {
           dice: '—Fue Rodrigo, ¿no? Era su cuenta y se fue enojado.',
           refuta: ['vpn-ip', 'vpn-visitas'],
+          ayuda: 'Culpa al exempleado. Busca desde dónde se hizo la conexión y quién estaba en la oficina a esa hora.',
           concede: '—…Bueno, la conexión salió de aquí. Sí, yo estaba en la oficina.',
         },
         {
           dice: '—Pero yo ni sé la contraseña de Rodrigo.',
           refuta: ['vpn-postit'],
+          ayuda: 'Dice que no conocía la contraseña. Busca si la contraseña estaba al alcance de cualquiera.',
           concede: '—Estaba en un post-it debajo de un manual. Cualquiera la veía.',
         },
         {
           dice: '—Yo tenía permiso de entrar a producción; soy parte del equipo.',
           refuta: ['vpn-solicitud'],
+          ayuda: 'Dice que tenía permiso. Busca quién decide los accesos a producción y qué le contestó.',
           concede: '—Diego me dijo que no… pero pensé que no era para tanto.',
         },
         {
           dice: '—Además no es delito: la empresa dejó la cuenta abierta.',
           refuta: ['vpn-ley'],
+          ayuda: 'Que la cuenta siguiera abierta es un descuido de la empresa, no una autorización. Busca qué dice el Código Penal sobre entrar sin permiso a un sistema protegido.',
           concede: 'Memo traga saliva. —Borré información de un sistema protegido sin permiso… sí, suena grave.',
         },
       ],
@@ -301,7 +312,7 @@
     procede: 'Desactivar de inmediato la cuenta de Rodrigo y revisar las bajas de todo el personal; preservar los registros como evidencia; aclarar por escrito que Rodrigo no fue; evaluar si se afectaron datos de pacientes para informarles; aplicar a Memo una medida proporcional y decidir si se presenta la denuncia. La empresa también responde por haber dejado la puerta abierta.',
     aprendizaje: 'Usar una cuenta ajena para entrar sin autorización a un sistema protegido es acceso ilícito, aunque la cuenta siga activa por descuido de la empresa. Una investigación no se queda con el sospechoso obvio: sigue los registros. Y quitar los accesos de quien se va es parte de la seguridad.',
     lente: 'Deberes: no dejar que otra persona cargue con una culpa ajena.',
-    falta: { tipo: 'delito', explicacion: 'Entrar sin autorización a un sistema protegido y borrar información es un delito federal (art. 211 bis 1 del Código Penal Federal), aunque la cuenta siguiera activa por descuido.' },
+    falta: { tipo: 'delito', explicacion: 'Entrar sin autorización a un sistema protegido y borrar información es un delito federal, aunque la cuenta siguiera activa por descuido: de 6 meses a 2 años de prisión y de 100 a 300 días multa (art. 211 bis 1 del Código Penal Federal).' },
     fundamentos: ['cpf-211bis', 'respuesta-incidentes', 'lfpdppp-seguridad'],
   });
 
@@ -365,21 +376,25 @@
         {
           dice: '—¿Solicitudes sin respuesta? En San Felipe atendemos el 98 %. Ve el reporte.',
           refuta: ['peticion-reporte'],
+          ayuda: 'Dice que atienden el 98 %. Busca cómo se calcula esa cifra: cerrar una solicitud no es responderla.',
           concede: '—Bueno… ese 98 % incluye las que se cerraron solas.',
         },
         {
           dice: '—El cierre automático lo puso desarrollo. Yo ni sé configurar eso.',
           refuta: ['peticion-config'],
+          ayuda: 'Dice que fue desarrollo. Busca quién activó la regla de cierre automático y desde qué panel.',
           concede: '—Sí, lo activé yo. Es una casilla en el panel.',
         },
         {
           dice: '—Si la gente no insiste, es que ya no le importa.',
           refuta: ['peticion-vecina'],
+          ayuda: 'Dice que si no insisten es porque ya no les importa. Busca si alguien insistió y aun así no recibió respuesta.',
           concede: '—¿Tres veces reportó el poste frente a la escuela? No lo sabía.',
         },
         {
           dice: '—Además es el sistema del ayuntamiento. Responder les toca a ellos, no a nosotros.',
           refuta: ['peticion-ley'],
+          ayuda: 'Responder le toca a la autoridad, pero la empresa opera el sistema que esconde las peticiones. Busca qué dice la Constitución sobre el derecho de petición.',
           concede: '—…Pero lo construimos y lo operamos nosotros. También respondemos por cómo funciona.',
         },
       ],
@@ -472,16 +487,19 @@
         {
           dice: '—Ese video lo subió el becario; él maneja el calendario de publicaciones.',
           refuta: ['video-registro'],
+          ayuda: 'Culpa al becario. Busca desde qué cuenta o dispositivo se publicó el video y si pasó por el calendario de publicaciones.',
           concede: '—…Lo subí yo desde mi celular. Se veía chistoso.',
         },
         {
           dice: '—Ni se le ve bien la cara. Nadie lo va a reconocer.',
           refuta: ['video-consentimiento'],
+          ayuda: 'Dice que nadie lo reconoce. Busca si alguien lo reconoció de verdad.',
           concede: '—¿Su jefe lo reconoció? No pensé que…',
         },
         {
           dice: '—Pasó en nuestra oficina. La empresa puede publicar lo que pasa aquí.',
           refuta: ['video-politica', 'video-ley'],
+          ayuda: 'Que pasara en la oficina no da derecho a publicar la imagen de nadie sin su permiso. Busca la política de la empresa o lo que dice la ley sobre la propia imagen.',
           concede: 'Óscar baja el celular. —Está bien. Su imagen no es nuestra.',
         },
       ],

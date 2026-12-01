@@ -8,9 +8,12 @@ Proyecto final de la asignatura **Ética y Legislación en Tecnologías de la In
 
 ## Equipo
 
-| Nombre | Rol |
-|--------|-----|
-| _Pendiente_ | |
+Grupo **7°A LTI** · Contacto: 20243ds055@utez.edu.mx
+
+- Basurto Ocampo Laura Andrea
+- Castro Zarrabal Anthony
+- Diaz Hernandez David Eliaquim
+- Gutiérrez Reynoso Jonathan
 
 ## Cómo se evalúa (100 pts)
 
@@ -28,59 +31,59 @@ Escala: 90–100 Competente Estratégico · 80–89 Autónomo · 70–79 Básico
 
 ## Lista de verificación para el nivel "Excelente"
 
-Marca cada punto cuando el juego ya lo cubra.
+Cada punto indica dónde lo cubre el juego. El detalle de cada caso está en [docs/diseno-del-juego.md](docs/diseno-del-juego.md).
 
 ### Unidad I: Fundamentos de la Ética en TIC (15)
-- [ ] Moral, valores y ética, bien diferenciados (sin confundir ética, moral y normatividad)
-- [ ] Ética en el desarrollo de software
-- [ ] Dilemas éticos: ciberacoso, plagio, discriminación, desinformación
-- [ ] Modelos de toma de decisiones éticas
-- [ ] Escenarios realistas donde las decisiones del jugador tienen consecuencias claras
+- [x] Moral, valores y ética, bien diferenciados: el fundamento «Moral, ética y derecho» y el tipo de falta (ética, infracción o delito) que se explica al cerrar cada investigación
+- [x] Ética en el desarrollo de software: *El fallo que nadie arregló*, *Cobros que nadie pidió*
+- [x] Dilemas éticos: ciberacoso y discriminación (*Una broma que no da risa*), plagio (*Diapositivas prestadas*), desinformación (*Cinco estrellas en una noche*)
+- [x] Modelo de toma de decisiones éticas: introducción y expediente desde el primer día; lente ética en cada resultado
+- [x] Decisiones con consecuencias claras: indicadores, monedas, oficinas que se deterioran, consecuencias diferidas y crisis
 
 ### Unidad II: Datos personales y derecho de la propiedad (20)
-- [ ] Marco constitucional mexicano
-- [ ] Derecho a la información
-- [ ] Libertad de expresión
-- [ ] Derecho de petición
-- [ ] Privacidad y protección de datos personales
-- [ ] Revisión / auditoría legal de código
-- [ ] Citas correctas de leyes mexicanas vigentes (LFPDPPP, LFDA, LFPPI, entre otras)
-- [ ] No confundir figuras jurídicas (p. ej., patente vs. derecho de autor)
+- [x] Marco constitucional mexicano: arts. 1, 6, 7, 8 y 16
+- [x] Derecho a la información y derecho de petición: *Solicitudes que se cierran solas*
+- [x] Libertad de expresión y sus límites: *Su dirección, en el foro*, *Cinco estrellas en una noche*
+- [x] Privacidad y protección de datos personales: *Exportación nocturna*, *Tráfico hacia una red de anuncios*, *La usuaria que quiere irse* (ARCO) y tres clientes
+- [x] Revisión o auditoría legal de código: *Tráfico hacia una red de anuncios*, *Lo que no dice la licencia*
+- [x] Leyes mexicanas vigentes citadas correctamente (LFPDPPP 2025, LFDA, LFPPI, CPF, LFPC y otras), verificadas en noviembre de 2026
+- [x] Figuras jurídicas sin confundir: *Ajolotito* (marca, patente, secreto industrial y derecho de autor)
 
 ### Unidad III: Delitos informáticos (20)
-- [ ] Delitos contra el patrimonio: estafas, defraudación, daños
-- [ ] Delitos contra la propiedad intelectual
-- [ ] Uso de TI como medio delictivo
-- [ ] Responsabilidad social y ambiental
-- [ ] Marcos regulatorios de IA
-- [ ] Penas y sanciones
-- [ ] Medidas de prevención nacionales **e internacionales** (compliance)
-- [ ] No confundir faltas éticas con delitos tipificados
+- [x] Delitos contra el patrimonio: fraude (*El correo del director*), daños a sistemas (*La cuenta que nadie cerró*, *El rescate*)
+- [x] Delitos contra la propiedad intelectual: *Programas sin factura*
+- [x] Uso de TI como medio delictivo: ingeniería social, ransomware, acceso ilícito
+- [x] Responsabilidad social y ambiental: *Laptops con memoria* (LGPGIR, Convenio de Basilea, ISO 26000)
+- [x] Marcos regulatorios de IA: Reglamento europeo, UNESCO y situación en México
+- [x] Penas y sanciones: cada investigación que fue delito dice su pena y su artículo
+- [x] Prevención nacional e internacional: denuncia, respuesta a incidentes, Convenio de Budapest y Convención de la ONU
+- [x] Faltas éticas distintas de delitos tipificados: tipo de falta al cerrar cada investigación
 
 ### Unidad IV: Aplicaciones de la ética y la legislación en TIC (15)
-- [ ] Ética en la investigación en línea
-- [ ] Redes sociales
-- [ ] Propiedad industrial
-- [ ] Licenciamiento de software (Copyright / Copyleft)
-- [ ] Comercio electrónico y protección al consumidor
-- [ ] Dilemas de IA: sesgos algorítmicos, discriminación, privacidad
-- [ ] Casos prácticos complejos ligados a la responsabilidad social y corporativa
+- [x] Ética en la investigación en línea: *Citas textuales*
+- [x] Redes sociales: *Clientes de lunes*
+- [x] Propiedad industrial: *Ajolotito*
+- [x] Licenciamiento de software (copyright, copyleft y permisivas): *Lo que no dice la licencia*
+- [x] Comercio electrónico y protección al consumidor: *Cobros que nadie pidió*
+- [x] Dilemas de IA: *Un modelo que no aprueba a todas* y los clientes Financiera Colibrí Plateado y Universidad del Lago Azul
+- [x] Responsabilidad social y corporativa: ISO 26000 y la responsabilidad de la empresa en cada caso
 
 ### Diseño pedagógico y gamificación (10)
-- [ ] Mecánicas con niveles, reglas, narrativa y toma de decisiones (no una trivia lineal)
-- [ ] Todos los bloques temáticos se aprenden jugando
-- [ ] Retroalimentación inmediata en **cada** acción, explicando el fundamento ético o legal
+- [x] Mecánicas con reglas, narrativa y toma de decisiones (sin trivia): exploración, investigación, confrontación y negociación
+- [x] Todos los bloques temáticos se aprenden jugando: al menos 4 investigaciones por unidad
+- [x] Retroalimentación inmediata en **cada** acción: al equivocarse, el juego explica por qué la prueba o el argumento no sirve y qué haría falta demostrar; al cerrar, el fundamento legal y ético
 
 ### Calidad técnica, funcionalidad y usabilidad (10)
-- [ ] Estable, completo y sin errores críticos
-- [ ] UI/UX intuitiva y reglas claras para el jugador
-- [ ] Acabado sólido (redacción, fluidez, presentación)
+- [x] Estable y sin errores críticos: pruebas automáticas (`npm test`) en cada cambio y en GitHub Actions
+- [x] UI/UX intuitiva y reglas claras: ventana «Cómo jugar», teclado, ratón, pantalla táctil y lector de pantalla
+- [ ] Acabado: jugar todas las rutas y revisar la redacción
 
 ### Congruencia ética y legal del propio proyecto (10)
-- [ ] Aviso de privacidad (si el juego recaba cualquier dato)
-- [ ] Términos de uso para el jugador
-- [ ] Licencia del código y de la obra (archivo `LICENSE`)
-- [ ] Créditos y atribuciones de **todos** los recursos de terceros (imágenes, música, fuentes, librerías)
+- [x] Aviso de privacidad (el juego no recaba datos, y el aviso lo explica)
+- [x] Términos de uso para el jugador
+- [x] Licencia del código y de la obra: [`LICENSE`](LICENSE) (MIT) y [`LICENSE-CONTENIDO.md`](LICENSE-CONTENIDO.md) (CC BY 4.0)
+- [x] Atribución de todos los recursos de terceros: no hay imágenes, música, tipografías ni librerías externas; los emojis, las fuentes consultadas y la rúbrica están acreditados
+- [x] Nombres del equipo en los créditos, en el README y en `LICENSE`
 
 ## El juego: "Oficial de Cumplimiento"
 
@@ -105,8 +108,8 @@ GitHub Actions corre estas mismas pruebas en cada pull request y en cada cambio 
 ### Agregar o corregir contenido
 
 - **Bienvenida, objetivos, aprendizajes y consecuencias diferidas:** `js/datos/acto1.js` … `acto4.js` (un archivo por unidad del temario).
-- **Reuniones con clientes:** `js/datos/clientes.js`. Cada cliente tiene `nivel` (1 a 3), empresa ficticia, apariencia y sus peticiones con los fundamentos que las responden.
-- **Investigaciones ocultas:** `js/datos/investigaciones1.js` y `investigaciones2.js` (pistas, coartadas, excusas y la prueba que desmiente cada una). Las pistas se colocan en objetos de `OBJETOS` o en personas de `PERSONAS` (`js/mundo/oficina.js`); sus reglas están en `config.investigaciones` y en `js/investigacion.js`. Las pruebas avisan si una pista no se puede encontrar o una excusa no se puede desmentir.
+- **Reuniones con clientes:** `js/datos/clientes.js`. Cada cliente tiene `nivel` (1 a 3), empresa ficticia, apariencia y sus peticiones con los fundamentos que las responden y la `ayuda` que se muestra si el argumento no convence.
+- **Investigaciones ocultas:** `js/datos/investigaciones1.js` a `investigaciones4.js` (pistas, coartadas, excusas, la prueba que desmiente cada una y la `ayuda` que se muestra si el jugador presenta una prueba equivocada). Las pistas se colocan en objetos de `OBJETOS` o en personas de `PERSONAS` (`js/mundo/oficina.js`); sus reglas están en `config.investigaciones` y en `js/investigacion.js`. Las pruebas avisan si una pista no se puede encontrar o una excusa no se puede desmentir.
 - **Monedas, costos de las mejoras y llegada de clientes:** `config.economia` en `js/config.js`; las reglas están en `js/economia.js`.
 - **Fundamentos legales:** `js/datos/fundamentos.js`. Es el único lugar con citas legales; los casos solo usan su `id`.
 - **Indicadores, finales y reglas:** `js/config.js`.
@@ -121,6 +124,8 @@ Después de cualquier cambio, corre `npm test`.
 ```
 .
 ├── index.html                    Página del juego y ventanas legales
+├── LICENSE                       Licencia MIT del código
+├── LICENSE-CONTENIDO.md          Licencia CC BY 4.0 del contenido y lo que no cubre
 ├── css/
 │   ├── estilos.css               Estilos (modo claro y oscuro, adaptable a celular)
 │   ├── mundo.css                 Escenario 2D a pantalla completa y panel de pantallas
@@ -154,7 +159,10 @@ Prefijos sugeridos para los commits: `feat` (funcionalidad nueva), `fix` (correc
 
 ## Créditos y licencia
 
-_Pendiente: elegir la licencia del proyecto (archivo `LICENSE` y ventana "Créditos y licencia" de `index.html`)._
+- **Código** (HTML, CSS, JavaScript, pruebas y gráficos en pixel art dibujados con código): [Licencia MIT](LICENSE).
+- **Contenido** (textos de los casos, las investigaciones, los clientes y los fundamentos en `js/datos/`, y esta documentación): [Creative Commons Atribución 4.0 Internacional](LICENSE-CONTENIDO.md).
+
+Se usan dos licencias porque Creative Commons no está pensada para software. Los detalles, y lo que no cubren (textos legales, códigos de ética citados, emojis y la rúbrica), están en [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md).
 
 Recursos de terceros: ninguno. El juego usa solo tipografías del sistema y emojis Unicode, sin imágenes, música ni librerías externas. Los gráficos 2D en pixel art (oficina, personajes y ajolote) son originales del proyecto y se dibujan con código.
 

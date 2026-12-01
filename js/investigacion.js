@@ -1,5 +1,5 @@
 /*
- * Reglas de las investigaciones ocultas (js/datos/investigaciones1.js y investigaciones2.js): qué pistas se pueden encontrar
+ * Reglas de las investigaciones ocultas (js/datos/investigaciones1.js a investigaciones4.js): qué pistas se pueden encontrar
  * en cada lugar, cuándo una investigación está en curso y cómo se califica al cerrarla.
  * Funciones puras (sin DOM) sobre los datos y sobre estado.investigaciones; el motor (js/motor.js)
  * las usa para sus transiciones y las pruebas están en tests/investigacion.test.js.
@@ -87,6 +87,20 @@ JUEGO.investigacion = (function (config) {
     return Boolean(pista) && !pista.invasiva && afirmacion.refuta.includes(pistaId);
   }
 
+  /**
+   * Retroalimentación de una prueba que no desmiente la excusa en curso: qué se presentó, por qué no
+   * sirve (si era algo privado, por qué no vale como prueba) y qué haría falta demostrar.
+   * @returns {{ presentada: string, motivo: string, ayuda: string }}
+   */
+  function explicarError(investigacion, afirmacion, pistaId) {
+    const pista = buscarPista(investigacion, pistaId);
+    return {
+      presentada: pista ? pista.titulo : pistaId,
+      motivo: pista && pista.invasiva ? reglas.explicaciones.invasiva : reglas.explicaciones.error,
+      ayuda: afirmacion.ayuda || reglas.explicaciones.ayuda,
+    };
+  }
+
   /** Lo que responde alguien acusado sin razón. */
   function coartada(investigacion, personaId) {
     return (investigacion.coartadas && investigacion.coartadas[personaId]) || reglas.respuestas.coartada;
@@ -146,6 +160,7 @@ JUEGO.investigacion = (function (config) {
     objetosConPistas: objetosConPistas,
     pistasInvasivas: pistasInvasivas,
     refuta: refuta,
+    explicarError: explicarError,
     coartada: coartada,
     agotaErrores: agotaErrores,
     motivos: motivos,

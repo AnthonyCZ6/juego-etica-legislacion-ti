@@ -111,6 +111,11 @@ JUEGO.config = JUEGO.congelar({
     respuestas: {
       error: '—Eso no me convence. ¿Por qué tendría que cambiar lo que pedí?',
     },
+    /** Retroalimentación cuando un argumento no convence (la ayuda propia de cada petición va en js/datos/clientes.js). */
+    explicaciones: {
+      error: 'Ese fundamento existe, pero no contesta lo que pide el cliente, así que no le da ninguna razón para cambiar de idea.',
+      ayuda: 'Vuelve a leer lo que pide y busca en tu expediente el fundamento que lo contradice.',
+    },
   },
 
   /**
@@ -147,6 +152,12 @@ JUEGO.config = JUEGO.congelar({
       coartada: '—¿Yo? No sé de qué me hablas. Antes de acusar a alguien, asegúrate de tener pruebas.',
       error: '—Eso no prueba nada. ¿Es todo lo que tienes?',
       invasiva: '—¿Revisaste mis cosas personales? Eso no cuenta como prueba, y no tenías derecho a hacerlo.',
+    },
+    /** Retroalimentación cuando una prueba no desmiente la excusa (la ayuda propia de cada excusa va en js/datos/investigacionesN.js). */
+    explicaciones: {
+      error: 'Esa prueba es real, pero no contradice lo que acaba de decir: su excusa sigue en pie.',
+      invasiva: 'La conseguiste revisando algo privado. Las comunicaciones privadas son inviolables (art. 16 constitucional): no vale como prueba y revisarla fue otra falta.',
+      ayuda: 'Vuelve a leer la excusa y busca en tu libreta algo que demuestre lo contrario.',
     },
   },
 

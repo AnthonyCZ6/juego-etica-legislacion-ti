@@ -91,6 +91,16 @@
 }
 .careo__margen { margin-top: 0.8rem; }
 
+/* Por qué no sirvió la prueba o el argumento, y qué haría falta demostrar. */
+.careo__explicacion {
+  margin: 0.5rem 0 0; padding: 0.7rem 0.9rem; line-height: 1.5;
+  border-left: 3px solid var(--riesgosa); border-radius: 0 var(--radio-s) var(--radio-s) 0;
+  background: var(--papel-hoja); color: var(--tinta);
+}
+.careo__explicacion p { margin: 0; }
+.careo__explicacion p + p { margin-top: 0.45rem; }
+.careo__explicacion strong { color: var(--riesgosa); }
+
 @keyframes sacudir {
   0%, 100% { transform: none; }
   25% { transform: translateX(-4px); }

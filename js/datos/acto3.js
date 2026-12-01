@@ -16,7 +16,7 @@ JUEGO.registrarActo({
     'Asumir la responsabilidad social y ambiental de la tecnología.',
   ],
   aprendizajes: [
-    'El Código Penal Federal sanciona el acceso ilícito a sistemas (arts. 211 bis 1 a 211 bis 7), el fraude (art. 386) y los delitos contra los derechos de autor (art. 424 bis).',
+    'El Código Penal Federal sanciona el acceso ilícito a sistemas (arts. 211 bis 1 a 211 bis 7: de 3 meses a 2 años en sistemas de particulares), el fraude (art. 386: hasta 12 años según el monto) y los delitos contra los derechos de autor a escala comercial (arts. 424 a 427 Bis: de 3 a 10 años). La ley de datos personales castiga su tratamiento indebido con ánimo de lucro (arts. 62 a 64: hasta 5 años, el doble con datos sensibles).',
     'No toda falta es delito: hay faltas éticas (sanción interna), infracciones administrativas (multa) y delitos (prisión y multa).',
     'La IA se regula por niveles de riesgo (Reglamento europeo de IA) y por principios éticos (UNESCO); en México aplican las leyes vigentes de datos y no discriminación.',
     'Prevenir incluye respaldos, verificación, capacitación, denuncia, cooperación internacional y manejo responsable de los residuos electrónicos.',
@@ -32,7 +32,7 @@ JUEGO.registrarActo({
       asunto: 'Inicio de un procedimiento de verificación',
       texto: 'Varios pacientes recibieron llamadas y publicidad que mencionaban sus padecimientos, y presentaron denuncias.\n\nLa autoridad abrió un procedimiento de verificación contra Ajolote Labs por transferir datos sensibles sin consentimiento.',
       efectos: { legalidad: -15, reputacion: -10, confianza: -10, finanzas: -15 },
-      explicacion: 'Los datos de pacientes que salieron de la empresa dejaron rastro. Las multas, los costos legales y la pérdida de usuarios superan lo que se ganó. Además, la ley contempla penas de prisión por el tratamiento indebido de datos con ánimo de lucro.',
+      explicacion: 'Los datos de pacientes que salieron de la empresa dejaron rastro. Las multas, los costos legales y la pérdida de usuarios superan lo que se ganó. Además, la ley castiga con prisión el tratamiento indebido de datos con ánimo de lucro: de 3 meses a 3 años, el doble si son datos de salud (arts. 62 y 64).',
       fundamentos: ['lfpdppp-transferencias', 'lfpdppp-sanciones'],
     },
     {

@@ -47,10 +47,18 @@ JUEGO.vistasInvestigacion = (function (config, investigacion, oficina, ui, compu
     return el('ol', { clase: 'careo', atributos: { 'aria-label': 'Lo que se ha dicho' } }, lineas);
   }
 
-  function respuestaAlError(c) {
+  /** Lo que responde la persona a una prueba equivocada y la explicación de por qué no sirvió. */
+  function respuestaAlError(inv, c) {
     if (!c.respuesta || c.respuesta.tipo === 'acierto') return null;
     const texto = c.respuesta.tipo === 'invasiva' ? reglas.respuestas.invasiva : reglas.respuestas.error;
-    return el('p', { clase: 'careo__rechazo', atributos: { role: 'status' }, texto: texto });
+    const explicacion = investigacion.explicarError(inv, inv.confrontacion.afirmaciones[c.paso], c.respuesta.pistaId);
+    return el('div', { clase: 'careo__error', atributos: { role: 'status' } }, [
+      el('p', { clase: 'careo__rechazo', texto: texto }),
+      el('div', { clase: 'careo__explicacion' }, [
+        el('p', {}, [el('strong', { texto: 'Presentaste «' + explicacion.presentada + '». ' }), explicacion.motivo]),
+        el('p', {}, [el('strong', { texto: 'Qué tendrías que demostrar: ' }), explicacion.ayuda]),
+      ]),
+    ]);
   }
 
   function margenDeError(progreso) {
@@ -97,7 +105,7 @@ JUEGO.vistasInvestigacion = (function (config, investigacion, oficina, ui, compu
     const cuerpo = c.propuesta
       ? propuesta(inv, nombre, acc)
       : [
-        respuestaAlError(c),
+        respuestaAlError(inv, c),
         el('blockquote', { clase: 'careo__actual' }, [
           el('span', { clase: 'careo__quien', texto: nombre }),
           el('p', { texto: inv.confrontacion.afirmaciones[c.paso].dice }),

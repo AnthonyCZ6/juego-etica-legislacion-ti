@@ -33,6 +33,21 @@ JUEGO.negociacion = (function (config) {
     return Boolean(peticion) && peticion.refuta.includes(fundamentoId);
   }
 
+  /**
+   * Retroalimentación de un argumento que no convence: qué fundamento se presentó, por qué no sirve y
+   * qué idea responde de verdad a la petición en curso.
+   * @param {{ titulo: string, referencia: string }} fundamento  el que se presentó
+   * @returns {{ presentado: string, motivo: string, ayuda: string }}
+   */
+  function explicarError(caso, paso, fundamento) {
+    const peticion = caso.peticiones[paso] || {};
+    return {
+      presentado: fundamento.referencia + ' · ' + fundamento.titulo,
+      motivo: reglas.explicaciones.error,
+      ayuda: peticion.ayuda || reglas.explicaciones.ayuda,
+    };
+  }
+
   /** Si con este número de argumentos fallidos el cliente se va. */
   function agotaErrores(errores) {
     return errores > reglas.erroresPermitidos;
@@ -58,6 +73,7 @@ JUEGO.negociacion = (function (config) {
   return Object.freeze({
     argumentos: argumentos,
     convence: convence,
+    explicarError: explicarError,
     agotaErrores: agotaErrores,
     calificar: calificar,
     fundamentosDe: fundamentosDe,

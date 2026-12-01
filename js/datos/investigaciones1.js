@@ -12,7 +12,8 @@
  *              invasiva?: true   — revisa algo privado: se puede, pero es una falta y no sirve como prueba;
  *                                  lleva descripcion (lo que se ve antes de decidir), verbo y alternativa }],
  *   coartadas: { personaId: lo que responde si se le acusa sin razón },
- *   confrontacion: { apertura, afirmaciones: [{ dice, refuta: [ids de pistas], concede }], fracaso },
+ *   confrontacion: { apertura, afirmaciones: [{ dice, refuta: [ids de pistas], ayuda, concede }], fracaso },
+ *                    (ayuda: lo que se explica si la prueba no desmiente la excusa; dice qué hay que demostrar, no cuál pista)
  *   propuesta?: { texto, aceptar, rechazar, siAcepta } — lo que pide la persona al verse descubierta,
  *   procede, aprendizaje, lente, fundamentos: [ids de js/datos/fundamentos.js]
  * }
@@ -93,21 +94,25 @@
         {
           dice: '—¿Yo, exportar la base de pacientes? Mi trabajo es contestar tickets, no sacar datos del servidor.',
           refuta: ['datos-bitacora', 'datos-usb'],
+          ayuda: 'Sofía dice que su puesto no le permite sacar datos. Busca un registro técnico o de préstamo que ligue la exportación de anoche con su cuenta o con su nombre.',
           concede: '—Bueno… sí, con mi usuario se puede sacar la base. Pero eso no quiere decir que haya sido yo.',
         },
         {
           dice: '—Cualquiera pudo usar mi cuenta o tomar esa memoria. Yo anoche me fui temprano a mi casa.',
           refuta: ['datos-visitas', 'datos-usb'],
+          ayuda: 'Ahora dice que no estaba en la oficina. Necesitas algo que la ubique ahí a esa hora: quién entró, quién lo autorizó o quién se llevó la memoria.',
           concede: '—…Está bien, me quedé tarde. Tenía una reunión.',
         },
         {
           dice: '—Lo de la USB era un respaldo, por si fallaba el servidor. Es parte de mi trabajo.',
           refuta: ['datos-nota'],
+          ayuda: 'Dice que la copia era un respaldo. Un respaldo no tiene precio: busca algo que muestre que los registros se iban a vender.',
           concede: '—…No era un respaldo. Me ofrecieron dinero y lo necesitaba.',
         },
         {
           dice: '—De todos modos, los pacientes ya nos habían dado sus datos. No le hice daño a nadie.',
           refuta: ['datos-aviso'],
+          ayuda: 'Que los pacientes dieran sus datos para agendar citas no autoriza a usarlos para otra cosa (principio de finalidad). Busca qué se les prometió al entregarlos.',
           concede: 'Sofía baja la mirada. —Tienes razón. Esos datos no eran míos para venderlos.',
         },
       ],
@@ -122,7 +127,7 @@
     procede: 'Revocar de inmediato el acceso de la cuenta soporte-02 y preservar la evidencia (bitácora, hoja de préstamos, libro de visitas y la nota); informar a los pacientes afectados de la vulneración para que puedan protegerse; exigir a DataLeads que no use ni difunda los datos y presentar la denuncia, porque tratar datos personales de forma indebida con ánimo de lucro es un delito que prevé la propia ley de datos personales.',
     aprendizaje: 'Los datos de salud son sensibles: venderlos o transferirlos sin consentimiento expreso es ilegal y, con ánimo de lucro, un delito. Una investigación interna se apoya en los registros de la empresa (bitácoras, préstamos, visitas), no en las comunicaciones privadas de nadie.',
     lente: 'Deberes: la empresa prometió en su aviso de privacidad no compartir esos datos, y cumplir esa promesa no depende de la compasión que inspire quien la rompió.',
-    falta: { tipo: 'delito', explicacion: 'Tratar datos personales de forma indebida y con ánimo de lucro es un delito que prevé la propia ley de datos personales. Además, la empresa comete una infracción si no informa la vulneración.' },
+    falta: { tipo: 'delito', explicacion: 'Sofía estaba autorizada para tratar los datos y, con ánimo de lucro, provocó una vulneración de seguridad: la ley de datos personales lo castiga con 3 meses a 3 años de prisión, y como eran datos de salud la pena se duplica (arts. 62 y 64). Además, la empresa comete una infracción si no informa la vulneración.' },
     fundamentos: ['lfpdppp-sensibles', 'lfpdppp-transferencias', 'lfpdppp-seguridad', 'lfpdppp-sanciones', 'respuesta-incidentes'],
   });
 
@@ -189,16 +194,19 @@
         {
           dice: '—El contador de «la oferta termina en 10 minutos» lo usan todas las tiendas. Es marketing normal.',
           refuta: ['cobros-codigo'],
+          ayuda: 'Dice que el contador es marketing normal. Un contador es engañoso si es falso: busca algo que muestre cómo está programado.',
           concede: '—Bueno… sí, se reinicia cuando recargan. Pero motiva a comprar.',
         },
         {
           dice: '—La casilla de la membresía está a la vista. Si alguien no la quiere, la desmarca y ya.',
           refuta: ['cobros-ab', 'cobros-quejas'],
+          ayuda: 'Dice que la casilla está a la vista. Busca qué tan visible es en realidad o qué les pasa a quienes no la ven: si nadie la nota, no hay consentimiento.',
           concede: '—…Está bien, la pusimos en gris y ya marcada para que pocos la notaran.',
         },
         {
           dice: '—Además es legal: los términos y condiciones dicen que la membresía se cobra cada mes.',
           refuta: ['cobros-ley'],
+          ayuda: 'Que algo esté en los términos y condiciones no vuelve legal un cobro escondido. Busca qué exige la ley de protección al consumidor sobre la publicidad y los costos en línea.',
           concede: 'Óscar se rasca la nuca. —Supongo que esconderlo en los términos no lo vuelve claro.',
         },
       ],
@@ -288,16 +296,19 @@
         {
           dice: '—DiseñoPro lo bajé de una página donde era gratis. Si es gratis, no es piratería, ¿no?',
           refuta: ['pirata-guia', 'pirata-antivirus'],
+          ayuda: 'Dice que era gratis. Lo que decide si es legal es la licencia, no el precio: busca algo que muestre cómo se activó el programa.',
           concede: '—Bueno… para activarlo usé un generador de claves. Pero así lo hace todo el mundo.',
         },
         {
           dice: '—Además, solo lo instalé en mi computadora, para practicar.',
           refuta: ['pirata-inventario', 'pirata-antivirus'],
+          ayuda: 'Dice que solo está en su computadora. Busca un registro de en cuántos equipos está instalado.',
           concede: '—…Unos compañeros me pidieron la USB y se los instalé.',
         },
         {
           dice: '—No es para tanto: no lo vendo, solo lo uso para aprender.',
           refuta: ['pirata-campana'],
+          ayuda: 'Dice que solo lo usa para aprender. Busca si lo que hizo con ese programa se entregó a un cliente que pagó: eso ya es uso comercial.',
           concede: 'Memo se pone pálido. —No pensé que usarlo para un cliente fuera tan grave.',
         },
       ],
@@ -309,10 +320,10 @@
       rechazar: 'Avisar a Dirección y regularizar',
       siAcepta: 'Desinstalarlo en silencio no resuelve el problema de la empresa: la campaña que ya se entregó se hizo con copias ilegales, y Dirección necesita saberlo para regularizar las licencias. Proteger a alguien no puede significar ocultar un riesgo legal.',
     },
-    procede: 'Desinstalar las copias ilegales, comprar las licencias que hagan falta (o migrar a software libre, que es legal y gratuito) y avisar a Dirección, porque la empresa responde por el software que usa. Para Memo procede una medida formativa proporcional: es becario, pero copiar y distribuir programas sin licencia infringe la ley y, si hay lucro, puede ser delito.',
+    procede: 'Desinstalar las copias ilegales, comprar las licencias que hagan falta (o migrar a software libre, que es legal y gratuito) y avisar a Dirección, porque la empresa responde por el software que usa. Para Memo procede una medida formativa proporcional: es becario, pero copiar y usar programas sin licencia infringe la ley y, a escala comercial, puede ser delito.',
     aprendizaje: 'Gratis no siempre es legal, y legal no siempre es de pago: el software libre se usa sin pagar porque su licencia lo permite, mientras que una copia activada con un generador de claves viola los derechos de autor. Usarla en trabajos para clientes agrava la falta.',
     lente: 'Consecuencias: lo que empezó como "practicar" terminó exponiendo a la empresa y a un cliente a una demanda.',
-    falta: { tipo: 'delito', explicacion: 'Reproducir y distribuir software sin licencia, con un generador de claves y para un trabajo cobrado a un cliente, encaja en los delitos en materia de derechos de autor. Sin fines de lucro sería una infracción.' },
+    falta: { tipo: 'delito', explicacion: 'Instalar en seis equipos un programa activado con un generador de claves y usarlo en trabajos que se cobran a clientes puede encajar en los delitos en materia de derechos de autor: usar obras protegidas a escala comercial sin autorización y eludir sus medidas de protección se castiga con 3 a 7 años de prisión (arts. 424, fr. III, y 427 Bis del Código Penal Federal). Si no llegara a escala comercial, seguiría siendo una infracción a la Ley Federal del Derecho de Autor.' },
     fundamentos: ['lfda-software', 'cpf-424bis', 'licencias-software'],
   });
 
@@ -383,21 +394,25 @@
         {
           dice: '—PubliMax es un SDK de analítica estándar. Lo usan millones de apps.',
           refuta: ['sdk-trafico'],
+          ayuda: 'Dice que es analítica estándar. Lo que importa es qué datos salen y a quién: busca qué envía la app cuando alguien agenda una cita.',
           concede: '—Bueno… sí envía algunos datos. La especialidad ayuda a segmentar los anuncios.',
         },
         {
           dice: '—Además, eso lo decidió el equipo de desarrollo. Yo no sé de código.',
           refuta: ['sdk-commit', 'sdk-contrato'],
+          ayuda: 'Dice que lo decidió desarrollo. Busca quién metió el SDK al código o quién firmó el acuerdo con PubliMax.',
           concede: '—…Yo lo subí. Quería que estuviera listo antes del cierre de mes.',
         },
         {
           dice: '—Los usuarios aceptaron los términos y condiciones al registrarse. Está todo cubierto.',
           refuta: ['sdk-aviso'],
+          ayuda: 'Aceptar términos generales no es consentimiento expreso para compartir datos de salud. Busca qué dice en realidad el aviso de privacidad de la app.',
           concede: '—Está bien, el aviso no dice nada de PubliMax.',
         },
         {
           dice: '—Sin ese dinero no completamos la nómina. Lo hice por el equipo.',
           refuta: ['sdk-ernesto'],
+          ayuda: 'Dice que lo hizo para pagar la nómina. Busca si ese dinero de verdad era indispensable; aunque lo fuera, el fin no justifica tratar mal los datos de los pacientes.',
           concede: 'Diego se queda en silencio un largo rato. —No era por la nómina —admite.',
         },
       ],
@@ -412,7 +427,7 @@
     procede: 'Retirar el SDK, cancelar el contrato y exigir a PubliMax que borre lo que recibió; informar a las personas usuarias de la transferencia indebida y documentar la falta ante el consejo de la empresa. Que el responsable sea el director general no cambia nada: el deber de la persona de cumplimiento es con la ley y con los usuarios.',
     aprendizaje: 'Una auditoría sigue el rastro de los datos: qué sale, hacia dónde y quién lo autorizó. Compartir datos de salud con anunciantes sin consentimiento expreso es una transferencia ilícita, aunque "esté en los términos" o lo haya decidido el jefe.',
     lente: 'Deberes: la integridad se pone a prueba justo cuando quien rompe las reglas tiene poder sobre ti.',
-    falta: { tipo: 'infraccion', explicacion: 'Transferir datos sensibles sin consentimiento es una infracción grave a la ley de datos personales, con multas altas; si se hace con engaño y ánimo de lucro, puede llegar a delito.' },
+    falta: { tipo: 'infraccion', explicacion: 'Transferir datos sensibles sin consentimiento es una infracción grave a la ley de datos personales, con multas altas. Si se hiciera mediante engaño para obtener un lucro indebido, sería delito: de 6 meses a 5 años de prisión, el doble con datos sensibles (arts. 63 y 64).' },
     fundamentos: ['lfpdppp-sensibles', 'lfpdppp-transferencias', 'lfpdppp-principios', 'codigo-acm-2018'],
   });
 
@@ -474,16 +489,19 @@
         {
           dice: '—¿El fotomontaje? Ni idea de quién lo hizo. Lo subió Memo; pregúntale a él.',
           refuta: ['acoso-impresion', 'acoso-grupo'],
+          ayuda: 'Culpa a quien lo subió al grupo. Busca de dónde salió el fotomontaje: quién lo imprimió o quién se lo mandó a Memo.',
           concede: '—Está bien, lo hice yo. Se lo pasé a Memo para que lo subiera.',
         },
         {
           dice: '—Era una broma. A Itzel ni le molestó; aquí todos nos llevamos así.',
           refuta: ['acoso-queja'],
+          ayuda: 'Dice que a Itzel no le molestó. Lo que cuenta es cómo lo vivió ella: busca si dijo algo o presentó una queja.',
           concede: '—…No sabía que lo había tomado tan mal.',
         },
         {
           dice: '—Además, es un chat fuera del horario. La empresa no tiene por qué meterse.',
           refuta: ['acoso-protocolo'],
+          ayuda: 'Dice que fuera del horario la empresa no tiene nada que ver. Busca qué dice el protocolo de la empresa sobre los canales de trabajo y el horario.',
           concede: 'Ernesto se queda callado un momento. —Entiendo. Me pasé.',
         },
       ],
@@ -569,21 +587,25 @@
         {
           dice: '—¿Las laptops viejas? Las mandamos a reciclar, como debe ser.',
           refuta: ['laptops-salida', 'laptops-recibo'],
+          ayuda: 'Dice que las mandó a reciclar. Busca a dónde fueron en realidad, si se borraron los discos y quién recibió dinero por ellas.',
           concede: '—Bueno… se las vendí a una chatarrera. Con eso compramos monitores para el equipo.',
         },
         {
           dice: '—La chatarrera borra los discos; es parte de su servicio.',
           refuta: ['laptops-chatarrera'],
+          ayuda: 'Dice que la chatarrera borra los discos. Busca qué respondió la propia chatarrera sobre ese servicio.',
           concede: '—…No les pregunté. Di por hecho que lo hacían.',
         },
         {
           dice: '—Aunque quedara algo, son equipos viejos: nadie va a revisar eso.',
           refuta: ['laptops-paciente'],
+          ayuda: 'Dice que nadie va a revisar los equipos viejos. Busca si alguno ya apareció con datos de la empresa.',
           concede: 'Karla palidece. —¿Una paciente encontró expedientes? No lo pensé.',
         },
         {
           dice: '—Era basura electrónica; no hay ninguna regla para eso.',
           refuta: ['laptops-ley'],
+          ayuda: 'Dice que no hay reglas para la basura electrónica. Busca qué dice la ley de residuos sobre los equipos de cómputo desechados.',
           concede: '—Está bien. No era solo basura.',
         },
       ],

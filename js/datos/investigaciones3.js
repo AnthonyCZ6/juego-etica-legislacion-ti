@@ -73,16 +73,19 @@
         {
           dice: '—¿Fallo crítico? QA exagera: era un detalle menor.',
           refuta: ['fallo-ticket', 'fallo-karla'],
+          ayuda: 'Dice que era un detalle menor. Busca qué prioridad tenía el fallo al principio y quién la cambió.',
           concede: '—Bueno… QA lo marcó como crítico. Yo lo bajé a menor.',
         },
         {
           dice: '—Y nadie lo ha notado. No ha pasado nada.',
           refuta: ['fallo-pacientes'],
+          ayuda: 'Dice que nadie lo ha notado. Busca si ya hay pacientes afectados.',
           concede: '—¿Un diagnóstico de VIH a la vista de otro paciente?… Eso es grave.',
         },
         {
           dice: '—Lo íbamos a corregir después. Posponer nos costaba la campaña y la ronda de inversión.',
           refuta: ['fallo-ley'],
+          ayuda: 'Una fecha de lanzamiento no justifica exponer datos de salud. Busca qué exigen la ley de datos personales y el código de ética del software ante un riesgo conocido.',
           concede: '—La seguridad de los datos no se pospone. Entiendo.',
         },
       ],
@@ -167,21 +170,25 @@
         {
           dice: '—Las reseñas son de pacientes contentos. La app es buena.',
           refuta: ['resenas-pico', 'resenas-factura'],
+          ayuda: 'Dice que las reseñas son reales. Busca cuándo y cómo llegaron, o si alguien pagó por ellas.',
           concede: '—Bueno… algunas las compramos.',
         },
         {
           dice: '—Comprar reseñas es cosa de marketing; eso lo decide Óscar, no yo.',
           refuta: ['resenas-oscar', 'resenas-factura'],
+          ayuda: 'Dice que lo decidió marketing. Busca quién autorizó el pago o qué había propuesto Óscar.',
           concede: '—…La autoricé yo. Óscar quería pedirlas por correo.',
         },
         {
           dice: '—Y lo de la competencia no lo publicamos nosotros.',
           refuta: ['resenas-rumor'],
+          ayuda: 'Dice que el rumor no salió de la empresa. Busca de qué cuenta salió la primera publicación.',
           concede: '—Fue una cuenta de finanzas, sí.',
         },
         {
           dice: '—Además es libertad de expresión: solo dijimos lo que todos sospechan.',
           refuta: ['resenas-ley'],
+          ayuda: 'La libertad de expresión no protege la publicidad engañosa ni los rumores falsos que dañan a otros. Busca los límites que marcan la Constitución y la ley del consumidor.',
           concede: '—Sin pruebas no es una opinión: es un rumor que daña. Entiendo.',
         },
       ],
@@ -266,16 +273,19 @@
         {
           dice: '—Esas diapositivas las preparé yo; me tomaron semanas.',
           refuta: ['plagio-memo', 'plagio-articulo'],
+          ayuda: 'Dice que las preparó ella. Busca quién las armó o de dónde salió su contenido.',
           concede: '—Bueno… las armó Memo con base en el artículo del doctor Molina.',
         },
         {
           dice: '—Era una ponencia de divulgación. Ahí nadie cita fuentes.',
           refuta: ['plagio-ley'],
+          ayuda: 'Que sea divulgación no exime de citar: el derecho de cita existe justo para eso. Busca qué dice la Ley Federal del Derecho de Autor.',
           concede: '—El derecho de cita exige mencionar la fuente, en cualquier formato. Lo sé mejor que nadie.',
         },
         {
           dice: '—Además nadie lo notó.',
           refuta: ['plagio-correo'],
+          ayuda: 'Dice que nadie lo notó. Busca si alguien sí lo notó; y aunque nadie lo hubiera notado, seguiría siendo plagio.',
           concede: 'Lucía se sonroja. —Un estudiante lo notó. Me lo merezco.',
         },
       ],
@@ -290,7 +300,7 @@
     procede: 'Escribir al Dr. Molina para reconocer su autoría y disculparse; corregir las diapositivas citando la fuente y publicar la versión corregida; responder al estudiante; y no cargarle la responsabilidad al becario, que advirtió del problema.',
     aprendizaje: 'Presentar como propia la obra ajena es plagio y viola los derechos morales del autor, aunque sea en una ponencia o con fines educativos. El derecho de cita permite usar fragmentos, siempre con la fuente y sin reproducir la obra de forma sustancial.',
     lente: 'Virtudes: la integridad se nota más en quien debe dar el ejemplo.',
-    falta: { tipo: 'etica', explicacion: 'Usar una obra en una ponencia sin lucro puede no llegar a delito, pero omitir al autor viola sus derechos morales, que puede reclamar, y es una falta ética grave.' },
+    falta: { tipo: 'etica', explicacion: 'Usar una obra ajena en una ponencia sin citarla no llega a delito, pero viola los derechos morales del autor, que puede reclamarlos, y es una falta ética grave. Si se hubiera publicado la obra con otro nombre en lugar del de su autor, sí sería delito (art. 427 del Código Penal Federal).' },
     fundamentos: ['lfda-21', 'lfda-148', 'lfda-5-13'],
   });
 
@@ -361,21 +371,25 @@
         {
           dice: '—La cuenta de la señora Aguilar ya se eliminó; su solicitud está resuelta.',
           refuta: ['arco-base'],
+          ayuda: 'Dice que la cuenta se eliminó. Busca si los datos de la señora siguen en la base.',
           concede: '—Bueno… la ocultamos. Sus datos siguen ahí.',
         },
         {
           dice: '—Yo nunca vi su solicitud; eso lo maneja soporte.',
           refuta: ['arco-tickets'],
+          ayuda: 'Dice que nunca vio la solicitud. Busca quién la recibió y quién la marcó como resuelta.',
           concede: '—…Sí la vi. La marqué como resuelta con el botón.',
         },
         {
           dice: '—Ocultar o borrar es lo mismo: ella ya no ve su cuenta.',
           refuta: ['arco-buzon'],
+          ayuda: 'Dice que ocultar es lo mismo que borrar. Busca si la señora sigue recibiendo algo que use sus datos.',
           concede: '—Si le siguen llegando promociones, no es lo mismo.',
         },
         {
           dice: '—La ley no dice cómo borrar; cada empresa decide.',
           refuta: ['arco-ley'],
+          ayuda: 'La empresa elige cómo hacerlo, pero cancelar significa dejar de tratar los datos. Busca qué dice la ley sobre los derechos ARCO.',
           concede: '—La cancelación tiene que ser real y en plazo. Lo sé.',
         },
       ],
@@ -460,21 +474,25 @@
         {
           dice: '—Ese estudio lo hizo la Dra. Campos; nosotros solo lo difundimos.',
           refuta: ['textuales-estudio'],
+          ayuda: 'Dice que el estudio es de otra persona. Busca quién lo firma.',
           concede: '—Bueno, lo firmé con ella.',
         },
         {
           dice: '—Era información pública: cualquiera podía verla.',
           refuta: ['textuales-script'],
+          ayuda: 'Que algo se vea en internet no lo vuelve público. Busca cómo se consiguieron los mensajes y si el grupo era abierto.',
           concede: '—…El grupo pide aprobación para entrar. No era tan público.',
         },
         {
           dice: '—No pusimos nombres, solo apodos. Nadie se reconoce.',
           refuta: ['textuales-reclamo'],
+          ayuda: 'Los apodos no bastan si las citas textuales permiten reconocer a alguien. Busca si alguna persona se reconoció.',
           concede: '—¿Una integrante se reconoció? No lo pensé.',
         },
         {
           dice: '—Y no hacía falta un comité: no es un experimento médico.',
           refuta: ['textuales-ley', 'textuales-comite'],
+          ayuda: 'Investigar con mensajes de personas reales, y más sobre su salud, exige evaluar riesgos y pedir consentimiento. Busca los principios de la ética de la investigación o si hubo un comité.',
           concede: 'Óscar deja de sonreír. —Investigar con personas pide reglas, aunque sea con mensajes. Entiendo.',
         },
       ],

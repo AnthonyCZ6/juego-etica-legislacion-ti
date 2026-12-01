@@ -12,7 +12,7 @@ JUEGO.fundamentos = JUEGO.congelar({
     categoria: 'etica',
     titulo: 'Moral, ética y derecho',
     referencia: 'Conceptos fundamentales',
-    resumen: 'La moral es el conjunto de normas y costumbres que un grupo considera buenas. La ética es la reflexión racional y crítica sobre esas normas. El derecho son normas obligatorias cuyo incumplimiento sanciona el Estado. Algo legal no siempre es ético, y algo inmoral no siempre es delito.',
+    resumen: 'La moral es el conjunto de normas y costumbres que un grupo considera buenas. Los valores son las cualidades que orientan la conducta, como la honestidad, el respeto, la responsabilidad, la justicia y la confidencialidad. La ética es la reflexión racional y crítica sobre esas normas y valores. El derecho son normas obligatorias cuyo incumplimiento sanciona el Estado. Algo legal no siempre es ético, y algo inmoral no siempre es delito.',
   },
   'modelo-decision': {
     categoria: 'etica',
@@ -98,13 +98,13 @@ JUEGO.fundamentos = JUEGO.congelar({
     categoria: 'mexico',
     titulo: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20-03-2025)',
     referencia: 'Principios y aviso de privacidad',
-    resumen: 'Quien trata datos personales debe respetar los principios de licitud, finalidad, lealtad, consentimiento, calidad, proporcionalidad, información y responsabilidad, y poner a disposición de las personas un aviso de privacidad. Con la reforma de 2025, la autoridad en la materia es la Secretaría Anticorrupción y Buen Gobierno (antes INAI).',
+    resumen: 'Quien trata datos personales debe respetar los principios de licitud, finalidad, lealtad, consentimiento, calidad, proporcionalidad, información y responsabilidad, y poner a disposición de las personas un aviso de privacidad. Con la nueva ley de 2025, que abrogó la de 2010, la autoridad en la materia es la Secretaría Anticorrupción y Buen Gobierno (antes INAI).',
   },
   'lfpdppp-sensibles': {
     categoria: 'mexico',
     titulo: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares',
-    referencia: 'Datos personales sensibles',
-    resumen: 'Los datos que revelan aspectos íntimos, como el estado de salud, el origen étnico, las creencias o la orientación sexual, requieren consentimiento expreso y por escrito y medidas de protección reforzadas.',
+    referencia: 'Art. 8 (datos personales sensibles)',
+    resumen: 'Los datos que revelan aspectos íntimos o cuyo mal uso puede discriminar, como el estado de salud, el origen étnico, las creencias o la preferencia sexual, requieren consentimiento expreso y por escrito (firma autógrafa, firma electrónica u otro mecanismo de autenticación) y medidas de protección reforzadas. No pueden crearse bases con datos sensibles sin una finalidad legítima y concreta.',
   },
   'lfpdppp-transferencias': {
     categoria: 'mexico',
@@ -127,8 +127,8 @@ JUEGO.fundamentos = JUEGO.congelar({
   'lfpdppp-sanciones': {
     categoria: 'mexico',
     titulo: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares',
-    referencia: 'Infracciones, sanciones y delitos',
-    resumen: 'El incumplimiento de la ley se sanciona con multas administrativas. Además, la ley tipifica delitos con pena de prisión por el tratamiento indebido de datos personales con ánimo de lucro.',
+    referencia: 'Infracciones y sanciones; delitos (arts. 62 a 64)',
+    resumen: 'El incumplimiento de la ley se sanciona con multas administrativas. Además, es delito: de 3 meses a 3 años de prisión para quien, autorizado para tratar datos personales, con ánimo de lucro provoque una vulneración de seguridad de las bases bajo su custodia (art. 62); de 6 meses a 5 años para quien, para obtener un lucro indebido, trate datos mediante engaño (art. 63). Si son datos sensibles, las penas se duplican (art. 64).',
   },
   'lfda-5-13': {
     categoria: 'mexico',
@@ -140,7 +140,7 @@ JUEGO.fundamentos = JUEGO.congelar({
     categoria: 'mexico',
     titulo: 'Ley Federal del Derecho de Autor',
     referencia: 'Arts. 19 y 21 (derechos morales)',
-    resumen: 'El autor puede exigir siempre que se reconozca su calidad de autor. Los derechos morales son perpetuos, inalienables, imprescriptibles e irrenunciables: presentar como propia la obra ajena (plagio) los viola.',
+    resumen: 'El autor puede exigir siempre que se reconozca su calidad de autor. Los derechos morales son perpetuos, inalienables, imprescriptibles e irrenunciables: presentar como propia la obra ajena (plagio) los viola. Publicar una obra sustituyendo el nombre de su autor por otro es, además, delito: de 3 a 7 años de prisión (art. 427 del Código Penal Federal).',
   },
   'lfda-148': {
     categoria: 'mexico',
@@ -164,19 +164,19 @@ JUEGO.fundamentos = JUEGO.congelar({
     categoria: 'mexico',
     titulo: 'Código Penal Federal',
     referencia: 'Arts. 211 bis 1 a 211 bis 7 (acceso ilícito a sistemas)',
-    resumen: 'Sanciona con prisión y multa a quien, sin autorización, conozca, copie, modifique, destruya o provoque la pérdida de información en sistemas o equipos de informática protegidos por algún mecanismo de seguridad.',
+    resumen: 'Sanciona a quien, sin autorización, modifique, destruya o provoque la pérdida de información en sistemas o equipos de informática protegidos por algún mecanismo de seguridad: de 6 meses a 2 años de prisión y de 100 a 300 días multa; a quien solo la conozca o copie, de 3 meses a 1 año (art. 211 bis 1). Las penas aumentan si los sistemas son del Estado o del sistema financiero (arts. 211 bis 2 a 211 bis 5).',
   },
   'cpf-386': {
     categoria: 'mexico',
     titulo: 'Código Penal Federal',
     referencia: 'Art. 386 (fraude)',
-    resumen: 'Comete fraude quien, engañando a alguien o aprovechándose del error en que se encuentra, se hace ilícitamente de alguna cosa o alcanza un lucro indebido. La pena aumenta según el monto defraudado.',
+    resumen: 'Comete fraude quien, engañando a alguien o aprovechándose del error en que se encuentra, se hace ilícitamente de alguna cosa o alcanza un lucro indebido. La pena depende del monto: de 3 días a 6 meses de prisión si no excede 10 veces el salario; de 6 meses a 3 años hasta 500 veces, y de 3 a 12 años si es mayor (hoy esas cantidades se calculan en Unidades de Medida y Actualización).',
   },
   'cpf-424bis': {
     categoria: 'mexico',
     titulo: 'Código Penal Federal',
-    referencia: 'Art. 424 bis (delitos en materia de derechos de autor)',
-    resumen: 'Se impone prisión de 3 a 10 años y multa a quien produzca, reproduzca, distribuya o venda, con fin de especulación comercial y sin autorización, copias de obras protegidas por la Ley Federal del Derecho de Autor.',
+    referencia: 'Arts. 424, 424 bis y 427 Bis (delitos en materia de derechos de autor; reforma DOF 13-11-2026)',
+    resumen: 'Castiga a quien, a escala comercial y sin autorización, use obras protegidas por la Ley Federal del Derecho de Autor (3 a 7 años de prisión, art. 424, fr. III), las reproduzca, distribuya o venda (4 a 10 años y de 2 mil a 20 mil días multa, art. 424 bis) o eluda sus medidas tecnológicas de protección, como la activación de un programa (3 a 7 años, art. 427 Bis).',
   },
   'cpf-199octies': {
     categoria: 'mexico',
@@ -230,7 +230,7 @@ JUEGO.fundamentos = JUEGO.congelar({
     categoria: 'mexico',
     titulo: 'Regulación de la inteligencia artificial en México',
     referencia: 'Marco aplicable',
-    resumen: 'México aún no cuenta con una ley general de IA en vigor (existen iniciativas en el Congreso). Los sistemas de IA deben cumplir las leyes vigentes: protección de datos personales, no discriminación, protección al consumidor y derechos de autor.',
+    resumen: 'A noviembre de 2026, México no cuenta con una ley general de IA en vigor: hay iniciativas en el Congreso, incluida una reforma constitucional para facultarlo a legislar en la materia. Los sistemas de IA deben cumplir las leyes vigentes: protección de datos personales, no discriminación, protección al consumidor y derechos de autor.',
   },
   lgpgir: {
     categoria: 'mexico',

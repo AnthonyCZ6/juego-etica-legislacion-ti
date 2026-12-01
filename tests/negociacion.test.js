@@ -104,3 +104,20 @@ test('calificar resume las reglas de la negociación', () => {
   assert.equal(negociacion.calificar(0, { abandono: true }), 'parcial');
   assert.equal(negociacion.calificar(0, { acepto: true }), 'riesgosa');
 });
+
+test('un argumento que no convence se explica: qué presentaste, por qué no sirve y qué pide en realidad', () => {
+  const fundamento = { titulo: 'Ley X', referencia: 'Art. 1', resumen: 'r' };
+  const conAyuda = { ...CLIENTE, peticiones: [{ ...CLIENTE.peticiones[0], ayuda: 'Piensa en la finalidad.' }, CLIENTE.peticiones[1]] };
+  assert.deepEqual(plano(negociacion.explicarError(conAyuda, 0, fundamento)), {
+    presentado: 'Art. 1 · Ley X',
+    motivo: reglas.explicaciones.error,
+    ayuda: 'Piensa en la finalidad.',
+  });
+  assert.equal(negociacion.explicarError(CLIENTE, 1, fundamento).ayuda, reglas.explicaciones.ayuda, 'sin ayuda propia se usa la general');
+});
+
+test('tras un argumento que no convence, la reunión recuerda cuál fue para poder explicarlo', () => {
+  const estado = motor.argumentar(enReunion(), contenido, 'f-distractor', 'juntas');
+  assert.deepEqual(plano(estado.negociacion.respuesta), { tipo: 'error', fundamentoId: 'f-distractor' });
+  assert.equal(estado.negociacion.paso, 0);
+});

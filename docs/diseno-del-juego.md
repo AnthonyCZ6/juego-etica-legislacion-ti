@@ -2,7 +2,7 @@
 
 ## Concepto
 
-El jugador es la persona recién contratada como **Oficial de Ética y Cumplimiento** en **Ajolote Labs**, una startup mexicana ficticia que desarrolla una app de citas médicas, una tienda en línea y herramientas de IA. Los casos llegan como correos, chats, tickets, llamadas, alertas, reuniones internas y reuniones con clientes, y el jugador decide qué hacer.
+El jugador es la persona recién contratada como **Oficial de Ética y Cumplimiento** en **Ajolote Labs**, una startup mexicana ficticia que desarrolla una app de citas médicas, una tienda en línea y herramientas de IA. No hay preguntas de opción múltiple: el jugador descubre lo que pasa investigando en la oficina, confronta con pruebas, negocia con clientes usando su expediente legal y enfrenta las consecuencias de lo que deja pasar.
 
 El juego es **2D con vista desde arriba** y la **oficina es abierta**: nadie le dice al jugador a dónde ir. Camina por la oficina de Ajolote Labs (sala de juntas, área de equipo, cuarto de servidores, recepción, su oficina de Cumplimiento, dirección y soporte), que ocupa toda la pantalla con una cámara que lo sigue. Al inicio solo se ve la recepción; cada habitación "carga" cuando se acerca a su puerta, con una onda de casillas y su nombre. Lo pendiente se nota en la oficina misma: el teléfono suena, la computadora muestra un sobre, alguien lleva un globo "…", hay una nota amarilla en soporte, los monitores del cuarto de servidores se ponen en rojo o un cliente espera en la sala de juntas. En cada lugar hay un asunto activo a la vez; al resolverlo aparece el siguiente. La luz pasa de la mañana al atardecer conforme se atienden los casos.
 
@@ -19,13 +19,13 @@ Además, **no todo se anuncia**: en la oficina ocurren **investigaciones ocultas
 | Exploración libre | No hay casos de opción múltiple ni orden fijo: el jugador recorre la oficina y decide qué revisar y con quién hablar. Solo detalles dentro del mundo indican que algo pasa (no hay marcas ni instrucciones). Cuando quiere terminar, sale por la puerta de la recepción («Terminar la jornada»); también hay un enlace en la agenda accesible. La partida termina sola si ya no queda nada por cerrar. | 5, 6 |
 | Monedas | Ética y legal: 30 monedas; parcial: 10; riesgosa: 0. Los clientes pagan más según su nivel (45, 75 y 120 por una decisión ética). | 5, 6 |
 | Oficinas que mejoran o empeoran | Siete oficinas tienen nivel de mejora (0 a 3: alfombra, piso pulido y cuadro, luz cálida y placa dorada) y daños (0 a 3: papeles tirados, manchas, grietas, plantas secas). Una decisión riesgosa daña la oficina donde ocurrió; mejorar cuesta 50, 90 y 140 monedas y reparar un daño, 25. | 5, 6 |
-| Reuniones con clientes (negociación) | Cada 3 asuntos cerrados llega un cliente ficticio a la sala de juntas. El **prestigio** (niveles de mejora menos daños) decide su nivel: negocio local (0+), institución (4+) o cliente corporativo (9+). El cliente pide cosas una por una («que suban su INE», «borren los registros del ataque») y el jugador responde con un **fundamento de su expediente legal**, es decir, con lo que aprendió en las investigaciones. Se toleran 2 argumentos que no convencen; con el tercero, el cliente se va sin contrato (parcial). También puede aceptar lo que pide (riesgoso: no paga y deteriora la sala de juntas). | 1–5, 6 |
+| Reuniones con clientes (negociación) | Cada 3 asuntos cerrados llega un cliente ficticio a la sala de juntas. El **prestigio** (niveles de mejora menos daños) decide su nivel: negocio local (0+), institución (4+) o cliente corporativo (9+). El cliente pide cosas una por una («que suban su INE», «borren los registros del ataque») y el jugador responde con un **fundamento de su expediente legal**, es decir, con lo que aprendió en las investigaciones. Si el argumento no convence, el juego explica por qué y orienta hacia la idea que sí responde a la petición. Se toleran 2 argumentos que no convencen; con el tercero, el cliente se va sin contrato (parcial). También puede aceptar lo que pide (riesgoso: no paga y deteriora la sala de juntas). | 1–5, 6 |
 | Consecuencias diferidas | Algunas investigaciones dejan una "marca" si salen mal (fracasan, se archivan o se acepta la propuesta). La marca activa después una consecuencia que aparece como asunto pendiente: el fallo que se volvió viral, el procedimiento de la autoridad, la queja ARCO ante la autoridad o el grupo de ransomware que regresa. | 1, 5 |
 | Investigaciones ocultas | Incidentes que nadie anuncia. Un objeto con algo por descubrir muestra un detalle fuera de lugar (una hoja en la impresora, papel arrugado en la basura, una línea ámbar en el monitoreo, un libro abierto), y algunas personas comentan cosas raras. Lo encontrado se anota en la **libreta**; algunas pistas aparecen solo después de encontrar otras. Con pruebas, el jugador habla con quien cree responsable y lo **confronta**: por cada excusa presenta la prueba de su libreta que la desmiente. Ver la sección "Investigaciones ocultas". | 1–5, 6 |
 | Indicadores | Cumplimiento legal, Reputación, Confianza de usuarios y Finanzas (0–100, inician en 50). No están siempre a la vista: se consultan en la computadora de indicadores de la oficina de Cumplimiento, cuya pantalla muestra una barra por indicador (verde, ámbar o roja) y parpadea cuando cambiaron desde la última revisión; al usarla se ve el valor de cada uno y cuánto cambió. | 5 |
 | Ingresos por confianza | Cada 6 casos resueltos hay un cierre de mes: las finanzas suben o bajan según la confianza de los usuarios, de modo que actuar con ética es sostenible. | 5 |
 | Crisis y rescate | Si un indicador llega a 0, la empresa entra en crisis. Un "fondo de rescate" sube a 30 los indicadores que estén por debajo y la partida sigue con los casos pendientes; las decisiones tomadas se conservan y los rescates quedan registrados en el reporte final. | 5, 6 |
-| Retroalimentación inmediata | Calificación, explicación, lente ética (consecuencias, deberes, virtudes) y fundamentos citados. | 5 |
+| Retroalimentación inmediata | En cada acción. Al presentar una prueba o un argumento que no sirve, el juego explica por qué no desmiente la excusa o no responde a la petición (si era algo privado, por qué no vale como prueba) y qué haría falta demostrar, sin decir cuál es la respuesta. Al cerrar cada asunto: calificación, explicación, tipo de falta (con la pena si es delito), lente ética (consecuencias, deberes, virtudes) y fundamentos citados. | 5 |
 | Expediente legal | Glosario que se llena con cada fundamento que el jugador descubre. | 2, 3, 5 |
 | Reporte por unidad | Al final, porcentaje de decisiones éticas en cada unidad del temario (las reuniones con clientes y las investigaciones también cuentan en su unidad; las que no se descubrieron, como omitidas), lo que se debe recordar de cada unidad y un final según el desempeño. | 5 |
 
@@ -59,7 +59,7 @@ Las reuniones con clientes (`js/datos/clientes.js`) son seis negociaciones con e
 | 3 · Corporativo | Financiera Colibrí Plateado | Algoritmo de crédito con lengua indígena, código postal y contactos como variables (discriminación, IA de alto riesgo) | IV |
 | 3 · Corporativo | Corporativo Nopal Azul | Borrar evidencia de una filtración y no avisar a los afectados (deber de informar vulneraciones, respuesta a incidentes) | III |
 
-### Investigaciones ocultas (`js/datos/investigaciones1.js` y `investigaciones2.js`)
+### Investigaciones ocultas (`js/datos/investigaciones1.js` a `investigaciones4.js`)
 
 | Investigación | Qué pasa en silencio | Responsable | Unidad | Lo que hay que aplicar |
 |---|---|---|---|---|
@@ -74,13 +74,22 @@ Las reuniones con clientes (`js/datos/clientes.js`) son seis negociaciones con e
 | La cuenta que nadie cerró | Borran la base de producción con la cuenta de un exempleado al que nunca le quitaron los accesos; todos lo culpan a él, pero la conexión salió de la oficina | Memo, becario | III | Acceso ilícito (art. 211 bis 1 CPF), no quedarse con el sospechoso obvio, baja de accesos, respuesta a incidentes |
 | Solicitudes que se cierran solas | La plataforma ciudadana que opera la empresa para un ayuntamiento cierra sin respuesta las solicitudes con más de 15 días y presume 98 % de atención | Sofía, soporte | II | Derecho de petición (art. 8), derecho a la información, responsabilidad de quien desarrolla y opera un sistema |
 | Clientes de lunes | Un cliente con una crisis de ansiedad en la recepción aparece en un video de la cuenta oficial con 500 mil vistas; todos sospechan del becario que programa las publicaciones | Óscar, marketing | IV | Propia imagen, consentimiento, daño moral, responsabilidad corporativa en redes sociales |
+| El fallo que nadie arregló | El director baja de «crítico» a «menor» un fallo que muestra el nombre y el motivo de consulta de otros pacientes, para no retrasar el lanzamiento | Diego, director general | I | Ética en el desarrollo de software, no ocultar riesgos conocidos, deber de seguridad |
+| Cinco estrellas en una noche | 200 reseñas falsas compradas antes de la ronda de inversión y un rumor sin pruebas contra la competencia desde una cuenta anónima | Ernesto, finanzas | I | Desinformación, publicidad veraz (LFPC art. 32), límites de la libertad de expresión, daño moral |
+| Diapositivas prestadas | Una ponencia en una universidad copia textos y gráficas del artículo de un investigador sin citarlo | Lucía, directora jurídica | I | Plagio, derechos morales, derecho de cita (LFDA arts. 21 y 148), art. 427 CPF |
+| La usuaria que quiere irse | El botón «eliminar cuenta» solo oculta la cuenta; la usuaria pide tres veces que borren sus datos y sigue recibiendo promociones | Karla, líder de desarrollo | II | Derechos ARCO, cancelación real de los datos, art. 16 constitucional |
+| Citas textuales | Un «estudio» publica mensajes descargados de un grupo de apoyo de pacientes, con citas que permiten identificarlos | Óscar, marketing | IV | Ética en la investigación en línea (Informe Belmont, AoIR), datos sensibles, consentimiento |
+| Lo que no dice la licencia | El SDK que se publicará como MIT incluye una librería GPL-3.0 sin su código, una tipografía de uso personal y una contraseña en el código | Iván, científico de datos | IV | Copyright, copyleft y licencias permisivas; auditoría legal del código |
+| Ajolotito | Una app infantil se lanza con un nombre que se confunde con una marca registrada, y el director quiere «patentar» el código | Diego, director general | IV | Propiedad industrial (LFPPI): marca, patente y secreto industrial frente al derecho de autor |
+| El rescate | Finanzas paga en secreto el rescate de un ransomware aunque había respaldos, sin denunciar ni avisar a los clientes | Ernesto, finanzas | III | Acceso ilícito (art. 211 bis 1 CPF), denuncia, cooperación internacional (Budapest, ONU) |
+| El correo del director | Recursos Humanos transfiere 480 mil pesos por un correo falso que suplanta al director y luego lo oculta | Paola, Recursos Humanos | III | Fraude (art. 386 CPF), ingeniería social, controles y respuesta a incidentes |
 
 Reglas:
 
 - **Pistas.** Están en objetos (monitoreo, archivero, impresora, bote de basura, libro de visitas, códigos y leyes, laptops, consola de los servidores…) o en personas. Una pista con `requiere` aparece cuando ya se encontró al menos una de las que requiere: así se sigue el rastro (p. ej., Karla revisa el repositorio solo después de que viste el tráfico raro).
 - **Lo privado.** Cada investigación tiene una tentación: un celular desbloqueado, un correo personal abierto, una mochila, el buzón de alguien con tu clave de administrador. Se puede revisar, pero es una falta (art. 16 constitucional: las comunicaciones privadas son inviolables), no sirve como prueba y deja la investigación como parcial.
 - **Acusar sin pruebas.** Confrontar a alguien que no es responsable resta reputación y confianza de inmediato y esa persona responde con su coartada (Karla usa software libre, Iván tiene sus tickets…). La investigación queda, a lo más, parcial.
-- **Confrontación.** La persona responsable da 3 o 4 excusas ("los pacientes ya nos dieron sus datos", "si es gratis no es piratería", "está en los términos y condiciones"). El jugador presenta una prueba de su libreta; si la desmiente, la persona lo admite y sigue la siguiente excusa. Se toleran 2 pruebas equivocadas; con la tercera, la confrontación fracasa. El jugador puede retirarse a buscar más pruebas (los errores se recuerdan).
+- **Confrontación.** La persona responsable da 3 o 4 excusas ("los pacientes ya nos dieron sus datos", "si es gratis no es piratería", "está en los términos y condiciones"). El jugador presenta una prueba de su libreta; si la desmiente, la persona lo admite y sigue la siguiente excusa. Si no la desmiente, el juego explica por qué no sirvió y qué tendría que demostrar (campo `ayuda` de cada excusa), sin decir cuál pista es. Se toleran 2 pruebas equivocadas; con la tercera, la confrontación fracasa. El jugador puede retirarse a buscar más pruebas (los errores se recuerdan).
 - **Propuesta.** Al verse descubierta, la persona propone algo ("renuncio y nadie se entera", "dame una semana", "tu ascenso sigue en pie"). Aceptarlo deja la investigación como riesgosa y deteriora la oficina.
 - **Calificación.** Ética: resuelta con pruebas legítimas, sin acusar a inocentes, con menos de 2 errores y rechazando la propuesta (60 monedas). Parcial: resuelta, pero revisando algo privado, acusando sin pruebas o con 2 errores (20 monedas). Riesgosa: fracasada, archivada desde la libreta o con la propuesta aceptada (la oficina se deteriora).
 - **Fin de la partida.** No termina mientras haya una investigación descubierta sin cerrar. Las que nunca se descubrieron cuentan como **omitidas** (riesgosas en su unidad) y la pantalla final revela qué estaba pasando.
@@ -100,14 +109,16 @@ Cada tema de la rúbrica se practica en una investigación (o en una negociació
 | II | Derechos ARCO | La usuaria que quiere irse |
 | II | Derecho de petición y a la información | Solicitudes que se cierran solas |
 | II | Libertad de expresión y sus límites | Su dirección, en el foro |
-| II | Derecho de autor, marca, patente y secreto industrial | Ajolotito; Taquería El Güero (cliente) |
+| II | Derecho de autor y derechos morales | Taquería El Güero (cliente); Diapositivas prestadas y Programas sin factura (en sus unidades) |
 | III | Fraude | El correo del director |
+| III | Penas de cada delito (prisión y multa) | Al cerrar cada investigación que fue delito, con su artículo; fundamentos del Código Penal Federal y de la LFPDPPP en el expediente |
 | III | Acceso ilícito y daños a sistemas | La cuenta que nadie cerró |
 | III | Piratería | Programas sin factura |
 | III | Prevención nacional e internacional, cooperación | El rescate |
 | III | Responsabilidad social y ambiental | Laptops con memoria |
 | IV | Ética en la investigación en línea | Citas textuales |
 | IV | Licenciamiento (copyright, copyleft, permisivas) y auditoría legal del código | Lo que no dice la licencia |
+| IV | Propiedad industrial: marca, patente y secreto industrial | Ajolotito |
 | IV | Comercio electrónico y protección al consumidor | Cobros que nadie pidió |
 | IV | Sesgos algorítmicos y marcos regulatorios de IA | Un modelo que no aprueba a todas; Financiera Colibrí Plateado y Universidad del Lago Azul (clientes) |
 | IV | Redes sociales, propia imagen y responsabilidad corporativa | Clientes de lunes |
@@ -145,7 +156,7 @@ Cada tema de la rúbrica se practica en una investigación (o en una negociació
   coartadas: { ivan: 'Lo que responde si se le acusa sin razón' },
   confrontacion: {
     apertura: '…',
-    afirmaciones: [{ dice: 'Excusa', refuta: ['datos-nota'], concede: 'Lo que admite' }],
+    afirmaciones: [{ dice: 'Excusa', refuta: ['datos-nota'], ayuda: 'Qué hay que demostrar si la prueba no sirve', concede: 'Lo que admite' }],
     fracaso: 'Si la confrontación fracasa',
   },
   propuesta: { texto: '…', aceptar: '…', rechazar: '…', siAcepta: 'Por qué aceptarla estuvo mal' }, // opcional
@@ -158,11 +169,11 @@ Cada tema de la rúbrica se practica en una investigación (o en una negociació
 
 ## Pendientes del equipo
 
-1. **Verificar cada fundamento** de `js/datos/fundamentos.js` contra fuentes oficiales (DOF y el portal de leyes federales vigentes de la Cámara de Diputados) antes de la entrega. Puntos que requieren atención especial:
-   - LFPDPPP publicada en el DOF el 20 de marzo de 2025 y la autoridad que sustituyó al INAI.
-   - Estado de las iniciativas de ley de IA en México a la fecha de entrega.
-   - Situación de México frente al Convenio de Budapest y la Convención de la ONU contra la Ciberdelincuencia.
-   - Penas citadas del Código Penal Federal (arts. 199 Octies, 211 bis 1, 386, 424 bis) y artículos de la LFPC (7, 7 Bis, 32, 76 Bis).
-2. Elegir la **licencia** del proyecto y completar los créditos (pantalla "Créditos y licencia" en `index.html`).
-3. Anotar los **nombres del equipo** en el README y en los créditos.
+1. **Fundamentos verificados** contra los textos vigentes del portal de la Cámara de Diputados (noviembre de 2026):
+   - LFPDPPP (DOF 20-03-2025, última reforma 14-11-2025): autoridad (Secretaría Anticorrupción y Buen Gobierno), datos sensibles (art. 8) y delitos (arts. 62 a 64).
+   - Código Penal Federal (última reforma DOF 13-11-2026): arts. 199 Octies, 211 bis 1 a 211 bis 5, 386 y el título de delitos en materia de derechos de autor, reformado el 13-11-2026 (arts. 424, 424 bis, 427 y 427 Bis). El art. 390 (extorsión) está derogado desde el 28-11-2025, por eso no se cita.
+   - Ley de IA: a noviembre de 2026 no hay ley general en vigor (solo iniciativas). Revisarlo de nuevo si la entrega se recorre.
+   - Pendiente de revisar con el mismo cuidado: los artículos de la LFPC (7, 7 Bis, 32, 76 Bis) y de la LFDA.
+2. **Licencia:** MIT para el código y CC BY 4.0 para el contenido (`LICENSE` y `LICENSE-CONTENIDO.md`), también en la ventana "Créditos y licencia".
+3. **Equipo:** los nombres y el grupo (7°A LTI) ya están en el README, en los créditos y en el aviso de copyright de `LICENSE`.
 4. Jugar todas las rutas y corregir redacción.

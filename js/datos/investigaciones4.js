@@ -72,21 +72,25 @@
         {
           dice: '—El SDK está limpio; lo revisé yo.',
           refuta: ['licencia-reporte'],
+          ayuda: 'Dice que el SDK está limpio. Busca una auditoría del repositorio.',
           concede: '—Bueno… la librería de gráficas sí es GPL.',
         },
         {
           dice: '—La GPL es software libre: es gratis y se puede usar como quieras.',
           refuta: ['licencia-gpl'],
+          ayuda: 'Libre no significa sin condiciones: cada licencia tiene reglas. Busca qué exige la GPL-3.0 a quien distribuye una obra derivada.',
           concede: '—Libre no significa sin condiciones: si lo distribuimos, hay que liberar el código con la misma licencia.',
         },
         {
           dice: '—La tipografía es un detalle; las fuentes se descargan gratis.',
           refuta: ['licencia-tipografia'],
+          ayuda: 'Que una tipografía se descargue gratis no dice para qué se puede usar. Busca su licencia.',
           concede: '—Solo para uso personal… y el SDK es comercial.',
         },
         {
           dice: '—Y la contraseña en el código es temporal; nadie la va a ver.',
           refuta: ['licencia-expuesta'],
+          ayuda: 'Dice que nadie verá la contraseña. Busca si el repositorio ya quedó a la vista de otras personas.',
           concede: 'Iván palidece. —¿El repositorio estuvo público? Hay que cambiarla ya.',
         },
       ],
@@ -101,7 +105,7 @@
     procede: 'Detener la publicación; cambiar de inmediato la contraseña y sacarla del código; sustituir la librería GPL por una compatible o publicar el SDK bajo GPL-3.0 con su código; comprar la licencia comercial de la tipografía o cambiarla; y elegir la licencia del SDK según lo que se busca: GPL si las mejoras de otros deben quedar abiertas, MIT si se permite cerrarlas.',
     aprendizaje: 'Sin licencia, todo está reservado. Las licencias copyleft (GPL) exigen que lo derivado que se distribuya mantenga la misma licencia; las permisivas (MIT) permiten casi todo con el aviso de autoría. Una auditoría legal del código revisa licencias y también secretos expuestos.',
     lente: 'Virtudes: respetar las condiciones con que otros comparten su trabajo.',
-    falta: { tipo: 'infraccion', explicacion: 'Distribuir software o tipografías violando su licencia infringe los derechos de autor (con fines de lucro puede llegar a delito), y exponer la contraseña de una base con datos de pacientes incumple el deber de seguridad.' },
+    falta: { tipo: 'infraccion', explicacion: 'Distribuir software o tipografías violando su licencia infringe los derechos de autor (a escala comercial puede llegar a delito), y exponer la contraseña de una base con datos de pacientes incumple el deber de seguridad.' },
     fundamentos: ['licencias-software', 'lfda-software', 'lfda-5-13', 'lfpdppp-seguridad'],
   });
 
@@ -171,21 +175,25 @@
         {
           dice: '—«Ajolotito» y «Axolotito» se escriben distinto. No hay confusión.',
           refuta: ['marca-carta'],
+          ayuda: 'Dice que se escriben distinto. Dos marcas también se confunden por cómo suenan: busca si el titular de la otra marca ya reclamó.',
           concede: '—Bueno… suenan casi igual, y las dos son apps para niños.',
         },
         {
           dice: '—Nadie nos avisó del riesgo.',
           refuta: ['marca-busqueda'],
+          ayuda: 'Dice que nadie le avisó. Busca si hubo una búsqueda de marcas antes del lanzamiento y qué se hizo con ella.',
           concede: '—Sí vi el reporte. Pensé que podíamos esperar.',
         },
         {
           dice: '—Registrar es puro trámite; lo hacemos después del lanzamiento.',
           refuta: ['marca-ley'],
+          ayuda: 'Dice que registrar es un trámite. Busca qué dice la ley de propiedad industrial sobre cómo se protege una marca y cuándo no se puede registrar.',
           concede: '—Si se confunde con una registrada, ni siquiera nos la van a dar.',
         },
         {
           dice: '—Además vamos a patentar el código de CitaSana; estamos protegidos.',
           refuta: ['marca-lucia'],
+          ayuda: 'Una patente no protege programas de cómputo como tales. Busca qué figura protege el código, cuál el nombre y cuál la fórmula interna.',
           concede: '—¿El código no se patenta? Entonces derecho de autor, secreto industrial y una marca que sí sea nuestra.',
         },
       ],
@@ -271,21 +279,25 @@
         {
           dice: '—¿Ataque? Fue una falla técnica y ya está resuelta.',
           refuta: ['rescate-nota'],
+          ayuda: 'Dice que fue una falla técnica. Busca algo que muestre que hubo un ataque.',
           concede: '—Bueno, fue un ataque. Pero ya lo resolvimos.',
         },
         {
           dice: '—No había otra forma de recuperar la tienda rápido.',
           refuta: ['rescate-respaldo'],
+          ayuda: 'Dice que no había otra forma de recuperar la tienda. Busca si existían respaldos.',
           concede: '—…No le pregunté a Karla por los respaldos.',
         },
         {
           dice: '—El pago salió de la cuenta de proveedores; no fui yo.',
           refuta: ['rescate-pago'],
+          ayuda: 'Dice que no fue él. Busca quién autorizó el pago.',
           concede: '—Lo autoricé yo.',
         },
         {
           dice: '—Denunciar no sirve: están en otro país y nunca los van a atrapar.',
           refuta: ['rescate-denuncia', 'rescate-ley'],
+          ayuda: 'Que los atacantes estén en otro país no vuelve inútil la denuncia: sin ella no se puede pedir cooperación internacional. Busca qué dice la ley o qué opina la directora jurídica.',
           concede: '—Si nadie denuncia, nadie coopera. Entiendo.',
         },
       ],
@@ -300,7 +312,7 @@
     procede: 'Presentar la denuncia ante la Fiscalía y la policía cibernética, para que se pueda pedir cooperación internacional; avisar a los clientes cuyos datos pudieron robarse; revisar y reforzar la seguridad, porque el grupo conoce la entrada; y restaurar desde respaldos en lugar de pagar.',
     aprendizaje: 'Pagar un rescate no garantiza recuperar los datos ni que no se publiquen, financia al crimen y marca a la empresa como objetivo. Ante un ataque desde otro país, la denuncia abre la cooperación internacional, y las personas afectadas tienen derecho a saberlo.',
     lente: 'Consecuencias: el pago resuelve el problema de hoy y prepara el de mañana.',
-    falta: { tipo: 'delito', explicacion: 'El ataque es un delito informático (acceso ilícito y daño a sistemas) de quienes lo cometieron. Pagar en secreto y no avisar a los clientes es una falta grave a la ética y al deber de informar las vulneraciones.' },
+    falta: { tipo: 'delito', explicacion: 'El ataque es un delito informático de quienes lo cometieron: cifrar sin autorización la información de un sistema protegido se castiga con 6 meses a 2 años de prisión y de 100 a 300 días multa (art. 211 bis 1 del Código Penal Federal), sin contar lo que corresponda por la amenaza de publicar los datos. Pagar en secreto y no avisar a los clientes es una falta grave a la ética y al deber de informar las vulneraciones.' },
     fundamentos: ['cpf-211bis', 'budapest', 'respuesta-incidentes', 'lfpdppp-seguridad'],
   });
 
@@ -370,21 +382,25 @@
         {
           dice: '—¿Una transferencia? Yo no manejo pagos; soy de Recursos Humanos.',
           refuta: ['fraude-orden', 'fraude-ernesto'],
+          ayuda: 'Dice que no maneja pagos. Busca desde qué equipo y con qué clave salió la transferencia.',
           concede: '—…Ernesto me dejó la clave por sus vacaciones. Yo la hice.',
         },
         {
           dice: '—El correo era de Diego; yo solo obedecí.',
           refuta: ['fraude-correo', 'fraude-diego'],
+          ayuda: 'Dice que solo obedeció a Diego. Busca de dónde venía el correo o si Diego lo pidió de verdad.',
           concede: '—No era su correo de la empresa… no me fijé.',
         },
         {
           dice: '—Nadie me dijo que había que confirmarlo por otro medio.',
           refuta: ['fraude-ernesto'],
+          ayuda: 'Dice que nadie le avisó. Busca si alguien le dejó una regla para las transferencias urgentes.',
           concede: '—Ernesto me lo dejó escrito. Me ganó la prisa.',
         },
         {
           dice: '—Ya no tiene caso decir nada: el dinero se perdió.',
           refuta: ['fraude-ley'],
+          ayuda: 'Dice que ya no tiene caso. En un fraude, avisar y denunciar pronto puede detener el dinero. Busca qué piden la ley y la respuesta a incidentes.',
           concede: '—Denunciar a tiempo es la única forma de intentar recuperarlo… y de que no le pase a otros.',
         },
       ],
@@ -399,7 +415,7 @@
     procede: 'Avisar al banco y denunciar de inmediato ante la Fiscalía y la policía cibernética, con el correo como evidencia; revisar si hubo otras transferencias sospechosas; exigir doble autorización y confirmación por otro medio para todo pago urgente; y capacitar al personal. Para Paola procede una medida proporcional: fue víctima de un engaño, pero ocultarlo agravó el daño.',
     aprendizaje: 'El fraude del «director falso» se aprovecha de la prisa y de la autoridad. Confirmar por otro medio, no compartir claves y denunciar de inmediato son las defensas; ocultar el incidente solo ayuda a quien lo cometió.',
     lente: 'Virtudes: reconocer un error a tiempo es lo que permite repararlo.',
-    falta: { tipo: 'delito', explicacion: 'Quien envió el correo falso cometió fraude, un delito. Paola fue víctima del engaño: su falta fue saltarse los controles y ocultarlo, lo que impidió actuar a tiempo.' },
+    falta: { tipo: 'delito', explicacion: 'Quien envió el correo falso cometió fraude (art. 386 del Código Penal Federal): como lo defraudado supera 500 veces la Unidad de Medida y Actualización, la pena es de 3 a 12 años de prisión. Paola fue víctima del engaño: su falta fue saltarse los controles y ocultarlo, lo que impidió actuar a tiempo.' },
     fundamentos: ['cpf-386', 'respuesta-incidentes'],
   });
 })(JUEGO.registrarInvestigacion);

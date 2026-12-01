@@ -51,6 +51,19 @@ JUEGO.vistasNegociacion = (function (config, negociacion, fundamentos, ui) {
     }));
   }
 
+  /** Lo que responde el cliente a un argumento que no convence y la explicación de por qué. */
+  function respuestaAlError(caso, n) {
+    if (!n.respuesta || n.respuesta.tipo !== 'error') return null;
+    const explicacion = negociacion.explicarError(caso, n.paso, fundamentos[n.respuesta.fundamentoId]);
+    return el('div', { clase: 'careo__error', atributos: { role: 'status' } }, [
+      el('p', { clase: 'careo__rechazo', texto: reglas.respuestas.error }),
+      el('div', { clase: 'careo__explicacion' }, [
+        el('p', {}, [el('strong', { texto: 'Respondiste con «' + explicacion.presentado + '». ' }), explicacion.motivo]),
+        el('p', {}, [el('strong', { texto: 'Para responderle: ' }), explicacion.ayuda]),
+      ]),
+    ]);
+  }
+
   /** Cuerpo de la reunión (se muestra dentro del memo del caso). */
   function cuerpo(caso, estado, acc) {
     const n = estado.negociacion;
@@ -58,9 +71,7 @@ JUEGO.vistasNegociacion = (function (config, negociacion, fundamentos, ui) {
     const quedan = reglas.erroresPermitidos - errores;
     return [
       transcripcion(caso, n),
-      n.respuesta && n.respuesta.tipo === 'error'
-        ? el('p', { clase: 'careo__rechazo', atributos: { role: 'status' }, texto: reglas.respuestas.error })
-        : null,
+      respuestaAlError(caso, n),
       el('blockquote', { clase: 'careo__actual' }, [
         el('span', { clase: 'careo__quien', texto: nombreCorto(caso) }),
         el('p', { texto: caso.peticiones[n.paso].pide }),

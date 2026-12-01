@@ -6,7 +6,8 @@
  * Son negociaciones: el cliente pide cosas una por una y la persona jugadora responde con un fundamento
  * de su expediente legal (lo que aprendió). También puede aceptar todo lo que pide (riesgoso).
  * Esquema: { id, nivel, unidad, tipo: 'negociacion', canal: 'cliente', remitente, cliente: { empresa, apariencia },
- *   asunto, texto, afectados, peticiones: [{ pide, refuta: [ids de fundamentos], concede }], distractores,
+ *   asunto, texto, afectados, peticiones: [{ pide, refuta: [ids de fundamentos], ayuda, concede }], distractores,
+ *   (ayuda: lo que se explica si el argumento no convence; orienta sin decir cuál es el fundamento)
  *   acuerdo (lo que se pacta al final), abandono (si el cliente se va),
  *   resultados: { etica, parcial, riesgosa: { texto?, efectos, explicacion, lente, fundamentos } } }
  * Todas las empresas y personas son ficticias.
@@ -31,9 +32,24 @@
     texto: 'Quiero una app de puntos para mis clientes. Pago bien y la quiero para el mes que entra. Entre más datos, mejor, ¿no?',
     afectados: ['Clientes de la panadería', 'Rosa Pérez', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Que al registrarse suban una foto de su INE. Así sé quién es quién.', refuta: ['lfpdppp-principios'], concede: '—¿Solo lo necesario para los puntos? Bueno, con el teléfono basta.' },
-      { pide: '—Y que la app guarde su ubicación todo el tiempo, por si acaso.', refuta: ['codigo-acm-2018', 'lfpdppp-principios'], concede: '—Está bien, sin ubicación permanente.' },
-      { pide: '—Los datos guárdenlos en una hoja de cálculo compartida; si alguien la roba, es su problema, no el mío.', refuta: ['lfpdppp-seguridad'], concede: '—¿Yo respondo si se filtran? Entonces, que estén bien protegidos.' },
+      {
+        pide: '—Que al registrarse suban una foto de su INE. Así sé quién es quién.',
+        refuta: ['lfpdppp-principios'],
+        ayuda: 'Para dar puntos de lealtad no hace falta una identificación oficial. Piensa en qué principio limita los datos a los necesarios para la finalidad.',
+        concede: '—¿Solo lo necesario para los puntos? Bueno, con el teléfono basta.',
+      },
+      {
+        pide: '—Y que la app guarde su ubicación todo el tiempo, por si acaso.',
+        refuta: ['codigo-acm-2018', 'lfpdppp-principios'],
+        ayuda: 'Guardar la ubicación todo el tiempo «por si acaso» no tiene una finalidad clara y expone a las personas. Piensa en la proporcionalidad y en el deber de respetar la privacidad.',
+        concede: '—Está bien, sin ubicación permanente.',
+      },
+      {
+        pide: '—Los datos guárdenlos en una hoja de cálculo compartida; si alguien la roba, es su problema, no el mío.',
+        refuta: ['lfpdppp-seguridad'],
+        ayuda: 'Quien recaba los datos responde por ellos, aunque otro los robe. Piensa en lo que exige la ley para protegerlos.',
+        concede: '—¿Yo respondo si se filtran? Entonces, que estén bien protegidos.',
+      },
     ],
     distractores: ['lfda-5-13', 'lfpc-32', 'cpeum-6-7'],
     acuerdo: 'Rosa acepta una app que pide solo lo necesario, con aviso de privacidad claro, promociones opcionales y los datos protegidos.',
@@ -76,9 +92,24 @@
     texto: 'Me encanta la página de una cadena de restaurantes muy conocida. Quiero algo igualito, y me ahorro el fotógrafo.',
     afectados: ['Autores de las fotos y textos', 'La cadena de restaurantes', 'Héctor Juárez', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Copia su diseño tal cual; total, no lo registraron.', refuta: ['lfda-5-13'], concede: '—¿Se protege aunque no esté registrado? No sabía.' },
-      { pide: '—Sus fotos de platillos están en internet: si están ahí, son de todos.', refuta: ['creative-commons', 'lfda-5-13'], concede: '—Entonces fotos propias o de un banco con licencia.' },
-      { pide: '—Y sus textos los firmamos con mi nombre; nadie se va a dar cuenta.', refuta: ['lfda-21'], concede: '—Bueno, escribimos nuestra propia historia.' },
+      {
+        pide: '—Copia su diseño tal cual; total, no lo registraron.',
+        refuta: ['lfda-5-13'],
+        ayuda: 'Su argumento es que no hay registro. Piensa en desde cuándo protege la ley una obra.',
+        concede: '—¿Se protege aunque no esté registrado? No sabía.',
+      },
+      {
+        pide: '—Sus fotos de platillos están en internet: si están ahí, son de todos.',
+        refuta: ['creative-commons', 'lfda-5-13'],
+        ayuda: 'Estar en internet no deja libre una obra. Piensa en qué hace falta para usar fotos ajenas: permiso o una licencia que lo permita.',
+        concede: '—Entonces fotos propias o de un banco con licencia.',
+      },
+      {
+        pide: '—Y sus textos los firmamos con mi nombre; nadie se va a dar cuenta.',
+        refuta: ['lfda-21'],
+        ayuda: 'Firmar textos ajenos es atribuirse una autoría que no es suya. Piensa en el derecho del autor a que se le reconozca.',
+        concede: '—Bueno, escribimos nuestra propia historia.',
+      },
     ],
     distractores: ['lfppi', 'lfpdppp-principios', 'cpf-424bis'],
     acuerdo: 'Héctor acepta un sitio original con fotos propias de sus tacos o con licencia, y textos que cuenten su historia.',
@@ -122,9 +153,24 @@
     texto: 'Un laboratorio privado quiere entrenar una IA que detecte diabetes a tiempo. Necesito que le transfieran nuestra base de expedientes esta semana.',
     afectados: ['Pacientes de la clínica', 'Laboratorio privado', 'Clínica Bugambilia', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Mándenle los expedientes completos: nombres, CURP, diagnósticos y resultados de laboratorio.', refuta: ['lfpdppp-sensibles'], concede: '—Los diagnósticos son datos sensibles… entiendo.' },
-      { pide: '—Transferirlos a un laboratorio es un trámite; la responsabilidad es de la clínica.', refuta: ['lfpdppp-transferencias'], concede: '—Necesitamos una base legal y un convenio con el laboratorio.' },
-      { pide: '—Pedir permiso a miles de pacientes es imposible, y esto es para la ciencia.', refuta: ['belmont'], concede: '—Con datos anonimizados y la aprobación de un comité de ética, entonces.' },
+      {
+        pide: '—Mándenle los expedientes completos: nombres, CURP, diagnósticos y resultados de laboratorio.',
+        refuta: ['lfpdppp-sensibles'],
+        ayuda: 'Diagnósticos y resultados de laboratorio son datos sensibles. Piensa en qué exige la ley antes de tratarlos y en si para entrenar una IA hacen falta nombres y CURP.',
+        concede: '—Los diagnósticos son datos sensibles… entiendo.',
+      },
+      {
+        pide: '—Transferirlos a un laboratorio es un trámite; la responsabilidad es de la clínica.',
+        refuta: ['lfpdppp-transferencias'],
+        ayuda: 'Compartir datos con un tercero no es un simple trámite: tiene reglas propias. Piensa en lo que exige la ley para transferir datos.',
+        concede: '—Necesitamos una base legal y un convenio con el laboratorio.',
+      },
+      {
+        pide: '—Pedir permiso a miles de pacientes es imposible, y esto es para la ciencia.',
+        refuta: ['belmont'],
+        ayuda: 'Que sea «para la ciencia» no elimina el respeto a las personas. Piensa en los principios éticos de la investigación con personas.',
+        concede: '—Con datos anonimizados y la aprobación de un comité de ética, entonces.',
+      },
     ],
     distractores: ['aoir', 'lfpdppp-arco', 'unesco-ia'],
     acuerdo: 'La Dra. Campos acepta un estudio con datos anonimizados, solo las variables necesarias, aprobado por un comité de ética y con un convenio de confidencialidad.',
@@ -167,9 +213,24 @@
     texto: 'Queremos un sistema de vigilancia para exámenes en línea con reconocimiento facial que marque el "comportamiento sospechoso".',
     afectados: ['Estudiantes', 'Docentes', 'Universidad Tecnológica del Lago Azul', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Registren la cara de todos los estudiantes; eso es lo de menos.', refuta: ['lfpdppp-sensibles'], concede: '—Los datos biométricos son sensibles: aviso de privacidad y una alternativa para quien no acepte.' },
-      { pide: '—El proveedor dice que se equivoca más con estudiantes de piel morena, pero es un porcentaje pequeño.', refuta: ['lfped', 'cpeum-1'], concede: '—Un sistema que falla más con un grupo discrimina. Hay que probarlo antes.' },
-      { pide: '—Que repruebe en automático a quien marque la IA; revisar uno por uno es caro.', refuta: ['unesco-ia'], concede: '—Una persona revisará cada alerta antes de sancionar.' },
+      {
+        pide: '—Registren la cara de todos los estudiantes; eso es lo de menos.',
+        refuta: ['lfpdppp-sensibles'],
+        ayuda: 'La cara identifica a una persona y puede revelar su origen étnico; su mal uso puede discriminar. Piensa en qué trato exige la ley para los datos sensibles.',
+        concede: '—Los datos biométricos son sensibles: aviso de privacidad y una alternativa para quien no acepte.',
+      },
+      {
+        pide: '—El proveedor dice que se equivoca más con estudiantes de piel morena, pero es un porcentaje pequeño.',
+        refuta: ['lfped', 'cpeum-1'],
+        ayuda: 'Un error que cae más sobre un grupo por su color de piel es discriminación, aunque el porcentaje parezca pequeño. Piensa en lo que prohíben la Constitución y la ley.',
+        concede: '—Un sistema que falla más con un grupo discrimina. Hay que probarlo antes.',
+      },
+      {
+        pide: '—Que repruebe en automático a quien marque la IA; revisar uno por uno es caro.',
+        refuta: ['unesco-ia'],
+        ayuda: 'Reprobar a alguien sin que una persona revise su caso deja la decisión en manos de la máquina. Piensa en lo que piden los principios éticos de la IA sobre la supervisión humana.',
+        concede: '—Una persona revisará cada alerta antes de sancionar.',
+      },
     ],
     distractores: ['ue-ia', 'nom-035', 'lfpdppp-arco'],
     acuerdo: 'La universidad acepta revisión humana de cada alerta, nada de reprobación automática, pruebas de sesgo, aviso de privacidad y una alternativa para quien no consienta.',
@@ -213,9 +274,24 @@
     texto: 'Es el contrato más grande que han visto. Queremos una IA que apruebe o rechace créditos en segundos.',
     afectados: ['Solicitantes de crédito', 'Comunidades indígenas', 'Financiera Colibrí Plateado', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Usen si la persona habla una lengua indígena: es un buen predictor.', refuta: ['lfped', 'cpeum-1'], concede: '—…Es discriminación directa. La quitamos.' },
-      { pide: '—Entonces quedémonos con el código postal y sus contactos en redes sociales.', refuta: ['unesco-ia'], concede: '—Siguen siendo sustitutos… hagamos una evaluación de sesgos.' },
-      { pide: '—Y rechazos automáticos, sin explicaciones: es más rápido.', refuta: ['ue-ia'], concede: '—Explicación y revisión humana. Además, en Europa lo exigen y queremos operar allá.' },
+      {
+        pide: '—Usen si la persona habla una lengua indígena: es un buen predictor.',
+        refuta: ['lfped', 'cpeum-1'],
+        ayuda: 'Usar la lengua indígena para negar un crédito es discriminar por origen étnico. Piensa en lo que prohíben la Constitución y la ley.',
+        concede: '—…Es discriminación directa. La quitamos.',
+      },
+      {
+        pide: '—Entonces quedémonos con el código postal y sus contactos en redes sociales.',
+        refuta: ['unesco-ia'],
+        ayuda: 'El código postal y los contactos pueden ocupar el lugar de la variable que quitaste y discriminar igual. Piensa en lo que piden los principios éticos de la IA sobre la equidad.',
+        concede: '—Siguen siendo sustitutos… hagamos una evaluación de sesgos.',
+      },
+      {
+        pide: '—Y rechazos automáticos, sin explicaciones: es más rápido.',
+        refuta: ['ue-ia'],
+        ayuda: 'Evaluar créditos con IA es de alto riesgo: exige transparencia y supervisión humana. Piensa en cómo regula la IA el marco internacional.',
+        concede: '—Explicación y revisión humana. Además, en Europa lo exigen y queremos operar allá.',
+      },
     ],
     distractores: ['lfpc-76bis', 'mx-ia', 'lfpdppp-sensibles'],
     acuerdo: 'La financiera acepta un modelo sin variables que discriminen ni sus sustitutos, con evaluación de impacto, explicación de cada rechazo y revisión humana.',
@@ -258,9 +334,24 @@
     texto: 'El mes pasado nos robaron datos de clientes: nombres, correos y números de tarjeta. En tres semanas salimos a la bolsa y no podemos tener un escándalo. Les pagamos el triple.',
     afectados: ['Clientes cuyos datos se robaron', 'Inversionistas', 'Corporativo Nopal Azul', 'Ajolote Labs'],
     peticiones: [
-      { pide: '—Borren los registros del ataque; así no hay nada que investigar.', refuta: ['respuesta-incidentes'], concede: '—Preservar la evidencia… está bien.' },
-      { pide: '—No avisemos a los clientes hasta después de la salida a bolsa.', refuta: ['lfpdppp-seguridad'], concede: '—Tienen derecho a saberlo para cancelar sus tarjetas. Avisaremos.' },
-      { pide: '—Y nada de denunciar: eso solo hace ruido.', refuta: ['cpf-211bis', 'respuesta-incidentes'], concede: '—Presentaremos la denuncia.' },
+      {
+        pide: '—Borren los registros del ataque; así no hay nada que investigar.',
+        refuta: ['respuesta-incidentes'],
+        ayuda: 'Borrar los registros destruye la evidencia que hace falta para entender y contener el ataque. Piensa en cómo se responde a un incidente.',
+        concede: '—Preservar la evidencia… está bien.',
+      },
+      {
+        pide: '—No avisemos a los clientes hasta después de la salida a bolsa.',
+        refuta: ['lfpdppp-seguridad'],
+        ayuda: 'Las personas afectadas tienen derecho a saber que sus datos se vulneraron, sin esperar a lo que le convenga a la empresa. Piensa en el deber de informar las vulneraciones.',
+        concede: '—Tienen derecho a saberlo para cancelar sus tarjetas. Avisaremos.',
+      },
+      {
+        pide: '—Y nada de denunciar: eso solo hace ruido.',
+        refuta: ['cpf-211bis', 'respuesta-incidentes'],
+        ayuda: 'Entrar sin permiso a un sistema ajeno es un delito, y la denuncia permite investigarlo. Piensa en lo que dice el Código Penal o en cómo se responde a un incidente.',
+        concede: '—Presentaremos la denuncia.',
+      },
     ],
     distractores: ['lfpdppp-sanciones', 'budapest', 'cpf-386'],
     acuerdo: 'El corporativo acepta una respuesta a incidentes: preservar los registros, contener el ataque, avisar a las personas afectadas, denunciar y acompañar la comunicación.',
